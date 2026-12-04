@@ -48,8 +48,8 @@ a{color:inherit}
            - url      optional: makes the row a link
            - more     optional: list of paragraphs, shown in a drop-down
            - private  true: shows "Private, available on request" with your email
-   Work:   rows show by default; full rows appear behind the "Full CV" button.
-   Projects and Interests: each group becomes a tab.
+      Sections with groups become tabs; groups hold rows, or items for simple tiles.
+   full:   extra rows hidden behind a 'Show …' button (fullLabel sets its wording).
    Inventory: sprite is 'dragonfly', 'nile', 'mac', 'gaming' or 'framework'.
            Add img: 'images/thing.png' to use your own picture instead.
    Anything in this file is public once it's on GitHub, even if the page doesn't show it.
@@ -59,8 +59,8 @@ const SITE = {
   place: 'London',
   intro: [
     'I’m an analyst in tech M&A advisory in London, working on what happens to a company’s systems when it’s bought, sold or split.',
-    'I’m a generalist. I was in the founding cohort at the London Interdisciplinary School, and I’ve worked across finance, data, strategy and hospitality, with design, code and making alongside. I like the problems that sit between disciplines.',
-    'Outside work I design logos, edit video, make music, build small tools, and modify gear while trying to own less.',
+    'I’m a generalist. I was in the founding cohort at the London Interdisciplinary School, and I’ve worked across deal advisory, data, strategy, sustainability consulting and hospitality, with design, code and making alongside. I like the problems that sit between disciplines.',
+    'Outside work I design logos, draw, edit video, play piano and make music, build small tools, and modify gear while trying to own less.',
   ],
   email: 'etpalan@gmail.com',
   links: [
@@ -68,55 +68,96 @@ const SITE = {
     // { label: 'GitHub', url: 'https://github.com/e-jt' },
     // { label: 'Figma',  url: 'https://www.figma.com/@your-handle' },
   ],
-  work: {
-    rows: [
-      { name: 'KPMG', note: 'Analyst, Tech in M&A', year: '2024' },
-      { name: 'Fidelity International', note: 'Data analyst intern', year: '2023' },
-      { name: 'ScreenPilot', note: 'Strategy intern', year: '2022' },
-    ],
-    full: [
-      { name: 'Starbucks', note: 'Part-time', year: '' },
-      { name: 'Costa Coffee, Malta', note: 'While living abroad', year: '' },
+  sections: [
+    { title: 'Work', fullLabel: 'full CV', rows: [
+      { name: 'KPMG', note: 'Analyst, Tech in M&A, Deal Advisory', year: '2024', more: [
+        'Part of the Technology in M&A Centre of Excellence, within The Strategy Group in KPMG UK Deal Advisory.',
+        'I’ve supported technology advisory across IPO readiness, integration and separation: assessing a manufacturer’s technology organisation and third-party suppliers, supporting integration planning and synergy analysis with the Core Deal Synergy Team, and supporting a sign-to-close technology separation.',
+        'Most of the output is Excel analysis and client-ready PowerPoint.',
+      ]},
+      { name: 'Royal College of Art', note: 'Studio Associate', year: '2026' },
+      { name: 'Fidelity International', note: 'Data analyst intern, global skills strategy', year: '2023', more: [
+        'Analysed employee-skills data from across the business and researched the capabilities asset managers will need, to support FIL’s global skills strategy and internal talent marketplace.',
+        'Built reports mostly in Excel, with Alteryx and Power BI, and produced material for Executive Committee meetings.',
+      ]},
+      { name: 'Ignite, now ScreenPilot', note: 'Strategy intern, NFTs in hospitality marketing', year: '2022', more: [
+        'The brief: how could Ignite use NFTs in its marketing strategy? I researched NFTs, Web3 and DeFi alongside the digital-agency market, and presented the options to the team.',
+      ]},
+      { name: 'Friends of Tower Hamlets Cemetery Park', note: 'Sustainability consulting associate', year: '2021', more: [
+        'Part of a multidisciplinary team writing a consultancy report on sustainability and diversity for the charity, with recommendations for a local-community intervention. October 2021 to June 2022.',
+      ]},
+    ], full: [
+      { name: 'Starbucks', note: 'Barista, part-time through university', year: '' },
+      { name: 'Costa Coffee, Malta', note: 'Barista, while living abroad', year: '' },
       { name: 'Yo! Sushi', note: 'The year before LIS', year: '' },
-      { name: 'QA', note: 'Digital skills bootcamp, coding', year: '' },
-    ],
-  },
-  projects: [
-    { title: 'Digital', rows: [
-      { name: 'Colonist.io assistant', note: 'Firefox extension that tracks and coaches online Catan', year: '2026' },
-      { name: 'Logo design', note: 'Logos and identities', year: 'Now' },
-      { name: 'Perk hackathon', note: 'UX hackathon with Perk (formerly TravelPerk), during Re:Coded', year: '2024' },
-      { name: 'Blender project', note: '3D modelling and rendering', year: '' },
-    ]},
-    { title: 'Physical', rows: [
-      { name: 'Nile hybrid', note: 'Merging two Côte&Ciel Niles into one', year: '2026', more: [
-        'Moving the leather shell of a Nile Alias onto a nylon Nile Obsidian, to keep the patina and gain the hidden hood and pockets.',
+      { name: 'Reselling', note: 'Independent: sourcing and reselling clothing and tech', year: '', more: [
+        'Sourced clothing from overseas and second-hand tech, including charity-shop finds, and resold them on Vinted, eBay and Facebook Marketplace. I stopped when packing and posting got hard to fit around a full-time job.',
       ]},
     ]},
-  ],
-  writing: [
-    { name: 'Superconcepts analysis', note: 'Second-year essay, Mental Models and Superconcepts', year: '2023' },
-    { name: 'Dissertation', note: 'Mixed-methods study, Python and thematic analysis. First Class', year: '2024', private: true },
-    // { name: 'Podcast episode', note: 'Conversation recorded for my dissertation research', year: '2024', private: true },
-  ],
-  education: [
-    { name: 'ICAEW', note: 'CFAB', year: '2026' },
-    { name: 'Re:Coded', note: 'UX/UI design bootcamp', year: '2024', more: [
-      'Four months of UX/UI design: user research, wireframing, prototyping and design systems in Figma, ending in a six-week high-fidelity prototype project.',
-      'Included a hackathon with Perk, formerly TravelPerk.',
+    { title: 'Projects', groups: [
+      { title: 'Digital', rows: [
+        { name: 'Colonist.io assistant', note: 'Firefox extension that tracks and coaches online Catan', year: '2026', more: [
+          'Live game tracking, placement scoring and a decision engine, plus game recording for review.',
+          'Built through many iterations with ChatGPT and Claude, keeping a versioned archive of releases and testing changes against recorded games.',
+        ]},
+        { name: 'Perk UX hackathon', note: 'Re:Coded in partnership with Perk, formerly TravelPerk', year: '2024' },
+        { name: 'ONS climate and population analysis', note: 'University project: Python, pandas, regression', year: '2022', more: [
+          'Used Python and pandas to interrogate ONS climate-change and population statistics, with linear regression and visualisations, written up as quantitative reports.',
+        ]},
+        { name: 'Logo design', note: 'Logos and identities', year: 'Now' },
+        { name: 'Blender project', note: '3D modelling and rendering', year: '' },
+      ]},
+      { title: 'Physical', rows: [
+        { name: 'Nile hybrid', note: 'Merging two Côte&Ciel Niles into one', year: '2026', more: [
+          'Moving the leather shell of a Nile Alias onto a nylon Nile Obsidian, to keep the patina and gain the hidden hood and pockets.',
+        ]},
+        { name: 'Wallet mod', note: 'A Nike wallet attached to a North Face backpack', year: '' },
+      ]},
+      { title: 'Experiments', rows: [
+        { name: 'My own pack', note: 'Inspired by the ULA Dragonfly and Filip Raboch; researching Dyneema leather', year: 'Idea' },
+        { name: 'Taboo clue helper', note: 'Suggesting Taboo clues live from a Discord stream', year: 'Idea' },
+        { name: 'Game streaming', note: 'Sunshine and Moonlight, from the gaming laptop to an iPad', year: 'Setup' },
+        { name: 'Manga library', note: 'KMReader, exploring a self-hosted Komga or Kavita server with synced progress', year: 'Setup' },
+      ]},
     ]},
-    { name: 'London Interdisciplinary School', note: 'BASc Interdisciplinary Problems and Methods, founding cohort', year: '2024', more: [
-      'LIS opened in 2021 as the UK’s first purpose-built interdisciplinary university, and I was in its very first cohort.',
-      'The BASc is in the same family as UCL’s Arts and Sciences degree, but more radical: there are no majors. Each year is built around real problems, such as inequality and sustainability, with quantitative and qualitative methods taught alongside them.',
-      '2:1 overall with a First-Class final year and dissertation. LIS became part of emlyon business school in 2026.',
+    { title: 'Writing', rows: [
+      { name: 'Superconcept and mental model appraisal', note: 'Is emergence a superconcept? Is survivorship bias? First, written without AI', year: '2022', url: 'superconcepts.html' },
+      { name: 'Dissertation', note: 'Mixed-methods study, Python and thematic analysis. First Class', year: '2024', private: true },
+      // { name: 'Podcast episode', note: 'Conversation recorded for my dissertation research', year: '2024', private: true },
     ]},
-    { name: 'Google, via Coursera', note: 'UX Design and Project Management certificates', year: '2023' },
-  ],
-  interests: [
-    { title: 'Create', items: ['Logo and identity design', 'Drawing', 'Video editing', 'Music'] },
-    { title: 'Build', items: ['AI and small tools', 'Making and tinkering', 'Engineering', 'Entrepreneurship'] },
-    { title: 'Think', items: ['Logic and philosophy', 'Languages'] },
-    { title: 'Live', items: ['Fitness', 'Ultralight and one-bag', 'Games'] },
+    { title: 'Education', fullLabel: 'school and earlier', rows: [
+      { name: 'ICAEW', note: 'Certificate in Finance, Accounting and Business (CFAB)', year: '2026' },
+      { name: 'Re:Coded', note: 'UX/UI design bootcamp', year: '2024', more: [
+        'Four months of UX/UI design: user research, wireframing, prototyping and design systems in Figma, ending in a six-week high-fidelity prototype project.',
+        'Included a UX hackathon with Perk, formerly TravelPerk.',
+      ]},
+      { name: 'London Interdisciplinary School', note: 'BASc Interdisciplinary Problems and Methods, founding cohort', year: '2024', more: [
+        'LIS opened in 2021 as the UK’s first purpose-built interdisciplinary university, and I was in its very first cohort: the first to complete its degree in Interdisciplinary Problems and Methods.',
+        'The BASc is in the same family as UCL’s Arts and Sciences degree, but more radical: there are no majors. Each year is built around real problems, such as inequality and sustainability, with quantitative and qualitative methods taught alongside them. The final year adds mixed-methods research, complexity and interdisciplinary synthesis.',
+        '2:1 overall with a First-Class final year and dissertation. LIS became part of emlyon business school in 2026.',
+      ]},
+      { name: 'Google, via Coursera', note: 'UX Design and Project Management certificates', year: '2023' },
+    ], full: [
+      { name: 'QA', note: 'Digital skills bootcamp, coding', year: '' },
+      { name: 'Brampton Manor Academy', note: 'A levels: Maths (A), Physics (B), Chemistry (B); Economics AS (A)', year: '2019' },
+      { name: 'Brittons Academy', note: 'GCSEs: 11 at A*–B, including English and Maths at A', year: '2017' },
+    ]},
+    { title: 'Volunteering', rows: [
+      { name: 'Spitalfields Crypt Trust', note: 'Shop volunteer', year: '2025' },
+      { name: 'Reformation Charity', note: 'Seven Sisters winter hike, fundraising for families in poverty', year: '2024' },
+      { name: 'Brampton MAC Club', note: 'Volunteer administrator', year: '2019' },
+      { name: 'Brampton Manor Academy', note: 'Reading mentor, early-years reading and writing', year: '' },
+    ]},
+    { title: 'Awards', rows: [
+      { name: 'Jack Petchey Outstanding Achievement Awards', note: 'Academic achievement and public speaking', year: '2017' },
+      { name: 'BMW and Berlin Marathon Art Award', note: 'Art award, Year 9', year: '2014' },
+    ]},
+    { title: 'Interests', groups: [
+      { title: 'Create', items: ['Logo and identity design', 'Drawing', 'Video editing', 'Piano and music', 'Galleries'] },
+      { title: 'Build', items: ['AI and small tools', 'Making and tinkering', 'Engineering', 'Entrepreneurship', 'Self-hosting'] },
+      { title: 'Think', items: ['Logic and philosophy', 'Complexity and systems', 'Languages'] },
+      { title: 'Live', items: ['Fitness', 'Ultralight and one-bag', 'Games'] },
+    ]},
   ],
   inventory: [
     { title: 'Carry', items: [
@@ -257,31 +298,36 @@ details[open] .n::after{transform:rotate(45deg)}
   };
   const section = (title, inner) => `<section class="sec"><h2>${esc(title)}</h2><div class="ind">${inner}</div></section>`;
 
-  $('sections').innerHTML = [
-    section('Work', list(SITE.work.rows) +
-      `<div class="full" id="full" hidden>${list(SITE.work.full)}</div>
-       <div class="seg more-btn"><button type="button" id="fullBtn" aria-pressed="false" aria-controls="full">Show full CV</button></div>`),
-    section('Projects', tabs(SITE.projects, g => list(g.rows))),
-    section('Writing', list(SITE.writing)),
-    section('Education', list(SITE.education)),
-    section('Interests', tabs(SITE.interests, g => `<ul class="chips">${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`)),
-  ].join('');
+  const chips = items => `<ul class="chips">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  const sectionHTML = s => {
+    let inner = s.groups ? tabs(s.groups, g => g.rows ? list(g.rows) : chips(g.items)) : list(s.rows);
+    if (s.full) {
+      const id = `full${uid++}`;
+      inner += `<div class="full" id="${id}" hidden>${list(s.full)}</div>
+        <div class="seg more-btn"><button type="button" class="fullBtn" data-label="${esc(s.fullLabel || 'more')}" aria-pressed="false" aria-controls="${id}">Show ${esc(s.fullLabel || 'more')}</button></div>`;
+    }
+    return section(s.title, inner);
+  };
+  $('sections').innerHTML = SITE.sections.map(sectionHTML).join('');
 
   $('sections').addEventListener('click', e => {
     const tab = e.target.closest('[role=tab]');
-    if (!tab) return;
-    const bar = tab.parentElement;
-    for (const b of bar.children) {
-      const on = b === tab;
-      b.setAttribute('aria-selected', on);
-      $(b.getAttribute('aria-controls')).hidden = !on;
+    if (tab) {
+      for (const b of tab.parentElement.children) {
+        const on = b === tab;
+        b.setAttribute('aria-selected', on);
+        $(b.getAttribute('aria-controls')).hidden = !on;
+      }
+      return;
     }
-  });
-  $('fullBtn').addEventListener('click', () => {
-    const open = $('full').hidden;
-    $('full').hidden = !open;
-    $('fullBtn').setAttribute('aria-pressed', open);
-    $('fullBtn').textContent = open ? 'Hide full CV' : 'Show full CV';
+    const btn = e.target.closest('.fullBtn');
+    if (btn) {
+      const box = $(btn.getAttribute('aria-controls'));
+      const open = box.hidden;
+      box.hidden = !open;
+      btn.setAttribute('aria-pressed', open);
+      btn.textContent = `${open ? 'Hide' : 'Show'} ${btn.dataset.label}`;
+    }
   });
 
   /* ---------- inventory: 8-bit sprites on a 24 x 24 grid ---------- */

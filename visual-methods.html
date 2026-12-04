@@ -8,9 +8,9 @@
 <title>Memory is virtual</title>
 <script>try{const r=document.documentElement,t=localStorage.getItem('theme'),f=localStorage.getItem('font');if(t)r.dataset.theme=t;if(f)r.dataset.font=f;}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f2f2f2,#1f1f1f);--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f2f2f2,#1f1f1f);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-font=arial]{--font:Arial,"Helvetica Neue",sans-serif}:root[data-font=sf]{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}:root[data-font=mono]{--font:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-font=arial]{--font:Arial,"Helvetica Neue",sans-serif}:root[data-font=helvetica]{--font:"Helvetica Neue",Helvetica,Arial,sans-serif}:root[data-font=mono]{--font:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 :root[data-font=mono] body{font-size:15px}
@@ -38,7 +38,7 @@ figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 .reads span{color:var(--mute);font-size:15px}
 .steps{margin:0;padding-left:1.2em}
 .steps li{margin-bottom:6px}
-.btn{display:inline-block;font-size:14px;padding:9px 15px;border-radius:999px;background:var(--tile);text-decoration:none}
+.btn{display:inline-block;font-size:14px;padding:7px 15px;border-radius:999px;background:light-dark(#fbebe1,#2b1d14);color:light-dark(#b4470f,#ff9b5e);text-decoration:none}
 @media (max-width:520px){.row3{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{margin-inline:0}}
 @media (prefers-reduced-motion:reduce){video{display:none}.still{display:block!important}}
 .still{display:none}
@@ -49,9 +49,10 @@ figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 .vstart>*{position:relative}
 .vstart span{color:#ddd}
 .btn{font:inherit;color:var(--ink);border:0;cursor:pointer}
-.btn.big{font-size:16px;padding:12px 20px;background:#fff;color:#111}
+.btn.big{font-size:15px;padding:9px 18px;background:#f0641e;color:#fff}
 .vbar{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
-.vbar .btn{background:rgb(255 255 255/.9);color:#111;font-size:13px;padding:8px 13px}
+.vbar .btn{background:rgb(255 255 255/.92);color:#b4470f;font-size:13px;padding:6px 13px}
+.vbar .btn[aria-pressed=true]{background:#f0641e;color:#fff}
 .vbar[hidden]{display:none}
 
 </style>

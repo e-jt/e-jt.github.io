@@ -22,11 +22,11 @@ try {
    COLOUR white or near-black ground, ink, one grey; the lit bulb is the only warm colour
    TYPE   Helvetica by default, switchable to Arial, San Francisco or monospace
    LAYOUT one 620px reading column; inventory widens to 1100px; stacks under 600px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f2f2f2,#1f1f1f);--sel:light-dark(#ffffff,#3a3a3a);--bulb:light-dark(#f5cf4a,transparent);--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f2f2f2,#1f1f1f);--sel:light-dark(#ffffff,#3a3a3a);--bulb:light-dark(#f5cf4a,transparent);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;--accent:#f0641e;--tint:light-dark(#fbebe1,#2b1d14);--tint-ink:light-dark(#b4470f,#ff9b5e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 :root[data-font=arial]{--font:Arial,"Helvetica Neue",sans-serif}
-:root[data-font=sf]{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+:root[data-font=helvetica]{--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
 :root[data-font=mono]{--font:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -36,9 +36,9 @@ a{color:inherit}
 .wrap{max-width:620px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .ind{padding-left:clamp(0px,6vw,40px)}
 .seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--tile);border-radius:11px}
-.seg button{font:inherit;font-size:14px;color:var(--mute);background:none;border:0;border-radius:8px;padding:7px 15px;min-height:38px;cursor:pointer;transition:background .2s,color .2s}
+.seg button{font:inherit;font-size:14px;color:var(--mute);background:none;border:0;border-radius:8px;padding:4px 14px;min-height:32px;cursor:pointer;transition:background .2s,color .2s}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--sel);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12),0 0 0 .5px rgb(0 0 0/.06)}
+.seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgb(0 0 0/.15)}
 .seg button:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -74,7 +74,7 @@ const SITE = {
   ],
   sections: [
     { title: 'Work', fullLabel: 'full CV', rows: [
-      { name: 'KPMG', note: 'Analyst, Tech in M&A, Deal Advisory', year: '2024', more: [
+      { name: 'KPMG', note: 'Analyst, Tech in M&A, Deal Advisory', year: '2024 – Present', more: [
         'Part of the Technology in M&A Centre of Excellence, within The Strategy Group in KPMG UK Deal Advisory.',
         'I’ve supported technology advisory across IPO readiness, integration and separation: assessing a manufacturer’s technology organisation and third-party suppliers, supporting integration planning and synergy analysis with the Core Deal Synergy Team, and supporting a sign-to-close technology separation.',
         'Most of the output is Excel analysis and client-ready PowerPoint.',
@@ -94,14 +94,14 @@ const SITE = {
         'Part of a multidisciplinary team writing a consultancy report on sustainability and diversity for the charity, with recommendations for a local-community intervention. October 2021 to June 2022.',
       ]},
     ], full: [
+      { name: 'Reselling', note: 'Independent: sourcing and reselling clothing and tech', year: 'Present', more: [
+        'Sourced clothing from overseas and second-hand tech, including charity-shop finds, and resold them on Vinted, eBay and Facebook Marketplace. I stopped when packing and posting got hard to fit around a full-time job.',
+      ]},
       { name: 'Starbucks, Liverpool Street', note: 'Barista alongside university; trained new team members', year: '2021' },
-      { name: 'Costa Coffee, Malta', note: 'Barista on a gap year abroad', year: '2019' },
       { name: 'YO! Sushi, Bond Street', note: 'Squad member: front of house, kitchen porter and sushi chef', year: '2020' },
+      { name: 'Costa Coffee, Malta', note: 'Barista on a gap year abroad', year: '2019' },
       { name: 'A1 Home', note: 'Admin and labouring for a family home-refurbishment business', year: '2016', more: [
         'Scheduling, invoicing and customer communication, alongside hands-on refurbishment and maintenance work. July to September 2016.',
-      ]},
-      { name: 'Reselling', note: 'Independent: sourcing and reselling clothing and tech', year: '', more: [
-        'Sourced clothing from overseas and second-hand tech, including charity-shop finds, and resold them on Vinted, eBay and Facebook Marketplace. I stopped when packing and posting got hard to fit around a full-time job.',
       ]},
     ]},
     { title: 'Projects', id: 'projects', groups: [
@@ -236,7 +236,7 @@ const SITE = {
 
 <style>
 .sec{padding-top:48px}
-.sec>h2,.inv h2,.foot h2{font-size:inherit;font-weight:400;margin:0 0 12px}
+.sec>h2,.inv h2,.foot h2{font-size:inherit;font-weight:600;margin:0 0 12px}
 .rows{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:9px 0;text-decoration:none}
 a.row:hover .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -250,12 +250,15 @@ details[open] .n::after{transform:rotate(45deg)}
 .body p{margin:0 0 8px}
 .tabs{margin:2px 0 10px}
 .panel[hidden]{display:none}
-.more-btn{margin-top:10px}
+.more-btn{margin:0 0 10px;padding:0;background:none}
+.more-btn button{background:var(--tint);color:var(--tint-ink)}
+.more-btn button:hover{color:var(--accent)}
 .full{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
+.tabs{margin:0 0 10px}
 .full[hidden]{display:none}
 .acts{grid-column:1;display:flex;gap:6px;margin-top:6px}
-.acts a{font-size:13px;line-height:1;padding:8px 13px;border-radius:999px;background:var(--tile);color:var(--ink);text-decoration:none}
-.acts a:hover{background:var(--line)}
+.acts a{font-size:13px;line-height:1;padding:7px 13px;border-radius:999px;background:var(--tint);color:var(--tint-ink);text-decoration:none}
+.acts a:hover{background:var(--accent);color:#fff}
 a.row .n::after{content:" →";color:var(--mute)}
 .lede{color:var(--mute);font-size:15px;margin:0 0 12px}
 .folio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -269,7 +272,7 @@ dialog.lb img{display:block;width:100%;max-height:72vh;object-fit:contain;backgr
 dialog.lb .cap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;font-size:15px}
 .lbBtns{display:flex;gap:6px;flex:none}
 dialog.lb button[hidden]{display:none}
-dialog.lb button{font:inherit;font-size:14px;background:var(--tile);color:var(--ink);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--tint-ink);border:0;border-radius:999px;padding:7px 15px;cursor:pointer}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;list-style:none;margin:0;padding:0}
 .chips li{background:var(--tile);border-radius:10px;padding:14px 14px 30px;font-size:15px;line-height:1.3}
 </style>
@@ -281,7 +284,7 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tile);color:var(--
 .inv .head{max-width:620px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .inv .head p{color:var(--mute);font-size:15px;margin:0 0 16px}
 .inv h3{font-size:15px;font-weight:400;color:var(--mute);margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:6px;max-width:1100px;margin:0 auto 28px;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:6px;max-width:620px;margin:0 auto 28px;padding:0 max(20px,env(safe-area-inset-left,0px)) 0 calc(max(20px,env(safe-area-inset-left,0px)) + clamp(0px,6vw,40px))}
 .tile{margin:0}
 .pic{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;overflow:hidden;border-radius:4px}
 .pic svg,.pic img{width:62%;height:62%;object-fit:contain;image-rendering:pixelated;transition:transform .35s steps(3)}
@@ -310,9 +313,9 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tile);color:var(--
   <div class="type ind">
     <p>Typeface</p>
     <div class="seg" id="fonts" role="group" aria-label="Typeface">
+      <button type="button" data-f="sf">San Francisco</button>
       <button type="button" data-f="helvetica">Helvetica</button>
       <button type="button" data-f="arial">Arial</button>
-      <button type="button" data-f="sf">San Francisco</button>
       <button type="button" data-f="mono">Mono</button>
     </div>
   </div>
@@ -362,14 +365,14 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tile);color:var(--
       inner = `<p class="lede">${esc(s.note || '')}${pieces ? ' Select a piece to see it larger.' : ''}</p><ul class="folio">${pieces || '<li class="empty"><div>First pieces coming soon</div></li>'}</ul>`;
       if (s.archive && s.archive.length) {
         const id = `full${uid++}`;
-        inner += `<div class="full" id="${id}" hidden><p class="lede">Early work, kept for honesty rather than pride.</p><ul class="folio">${s.archive.map((p, j) => tile(p, s.portfolio.length + j)).join('')}</ul></div>
-          <div class="seg more-btn"><button type="button" class="fullBtn" data-label="early work" aria-pressed="false" aria-controls="${id}">Show early work</button></div>`;
+        inner = `<div class="seg more-btn"><button type="button" class="fullBtn" data-label="early work" aria-pressed="false" aria-controls="${id}">Show early work</button></div>`
+          + inner + `<div class="full" id="${id}" hidden><p class="lede">Early work, kept for honesty rather than pride.</p><ul class="folio">${s.archive.map((p, j) => tile(p, s.portfolio.length + j)).join('')}</ul></div>`;
       }
     } else inner = s.groups ? tabs(s.groups, g => g.rows ? list(g.rows) : chips(g.items)) : list(s.rows);
     if (s.full) {
       const id = `full${uid++}`;
-      inner += `<div class="full" id="${id}" hidden>${list(s.full)}</div>
-        <div class="seg more-btn"><button type="button" class="fullBtn" data-label="${esc(s.fullLabel || 'more')}" aria-pressed="false" aria-controls="${id}">Show ${esc(s.fullLabel || 'more')}</button></div>`;
+      inner = `<div class="seg more-btn"><button type="button" class="fullBtn" data-label="${esc(s.fullLabel || 'more')}" aria-pressed="false" aria-controls="${id}">Show ${esc(s.fullLabel || 'more')}</button></div>`
+        + inner + `<div class="full" id="${id}" hidden>${list(s.full)}</div>`;
     }
     return section(s.title, inner, s.id);
   };
@@ -468,13 +471,13 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tile);color:var(--
 
   /* ---------- typeface switcher ---------- */
   const markFont = () => {
-    const f = root.dataset.font || 'helvetica';
+    const f = root.dataset.font || 'sf';
     for (const b of $('fonts').children) b.setAttribute('aria-pressed', b.dataset.f === f);
   };
   $('fonts').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.f === 'helvetica') delete root.dataset.font; else root.dataset.font = b.dataset.f;
+    if (b.dataset.f === 'sf') delete root.dataset.font; else root.dataset.font = b.dataset.f;
     store('font', b.dataset.f);
     markFont();
   });

@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethan T.</title>
 <meta name="description" content="Ethan T. — generalist and analyst in London. Work, projects, writing and the things I carry.">
@@ -112,7 +114,7 @@ const SITE = {
         { name: 'ONS climate and population analysis', note: 'University project: Python, pandas, regression', year: '2022', more: [
           'Used Python and pandas to interrogate ONS climate-change and population statistics, with linear regression and visualisations, written up as quantitative reports.',
         ]},
-        { name: 'Logo design', note: 'Logos and identities, see the portfolio', year: 'Now', url: '#portfolio' },
+        { name: 'Logo design', note: 'Crests for LIS societies, group badges and wordmarks, see the portfolio', year: '2023', url: '#portfolio' },
         { name: 'Memory is virtual', note: '3D collage of home, work and university: Polycam scans assembled in Blender. 85.5%, my highest module mark', year: '2022', links: [
           { label: 'Case study', url: 'visual-methods.html' },
         ]},
@@ -131,10 +133,20 @@ const SITE = {
       ]},
     ]},
     { title: 'Portfolio', id: 'portfolio', note: 'Logos, identity and visual work.', portfolio: [
+      // Add a piece: { name, note, img } — images live in the work/ folder.
+      // before: 'work/x.jpg' adds a toggle in the large view to show an earlier version.
       { name: 'Memory is virtual', note: '3D collage of three scanned rooms, assembled in Blender, 2022', img: 'vm/final-render.jpg' },
       { name: 'Broken face scan', note: 'A failed 3D scan that became the starting point for Memory is virtual, 2022', img: 'vm/face-scan.jpg' },
-      // Upload images to an images/ folder on GitHub, then add a line per piece:
-      // { name: 'Studio mark', note: 'Logo for a friend’s photography studio, 2025', img: 'images/studio-mark.png' },
+      { name: 'LIS Debating Society', note: 'Crest for a student society, 2023. A generated base image, with the lettering redrawn and the artwork cleaned up by me', img: 'work/lis-debating.jpg', before: 'work/lis-debating-base.jpg' },
+      { name: 'LIS Boxing Society', note: 'Crest for a student society, 2023. Generated base, recoloured, relettered and cleaned up by me', img: 'work/lis-boxing.jpg', before: 'work/lis-boxing-base.jpg' },
+      { name: 'LIS 5-a-side, Inter D FC', note: 'Crest for the LIS five-a-side team, 2023. Generated base, reworked and relettered by me', img: 'work/lis-5aside.jpg' },
+      { name: 'LIS Basketball', note: 'Crest for a student society, 2023. Generated base, cleaned up by me', img: 'work/lis-basketball.jpg', before: 'work/lis-basketball-base.jpg' },
+      { name: 'BMABOIS', note: 'Badge for a friend group, built around a lightning-bolt B', img: 'work/bmabois.jpg' },
+      { name: 'OSC', note: 'Wordmark', img: 'work/osc.jpg' },
+      { name: 'Faceless headshot', note: 'The avatar I use instead of a photo, and this site’s icon', img: 'work/headshot.jpg' },
+    ], archive: [
+      { name: 'Chair studies', note: 'Ten ways to draw one chair, from CalArts’ graphic design course on Coursera, which I didn’t finish', img: 'work/chair-studies.jpg' },
+      { name: 'Anime movie night', note: 'An early poster for a youth group event', img: 'work/movie-night.jpg' },
     ]},
     { title: 'Writing', rows: [
       { name: 'Superconcept and mental model appraisal', note: 'Is emergence a superconcept? Is survivorship bias? First, written without AI', year: '2022', links: [
@@ -255,12 +267,14 @@ dialog.lb{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius
 dialog.lb::backdrop{background:rgb(0 0 0/.6)}
 dialog.lb img{display:block;width:100%;max-height:72vh;object-fit:contain;background:var(--tile)}
 dialog.lb .cap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;font-size:15px}
+.lbBtns{display:flex;gap:6px;flex:none}
+dialog.lb button[hidden]{display:none}
 dialog.lb button{font:inherit;font-size:14px;background:var(--tile);color:var(--ink);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;list-style:none;margin:0;padding:0}
 .chips li{background:var(--tile);border-radius:10px;padding:14px 14px 30px;font-size:15px;line-height:1.3}
 </style>
 <main id="sections" class="wrap"></main>
-<dialog class="lb" id="lb"><img id="lbImg" alt=""><div class="cap"><span id="lbCap"></span><button type="button" id="lbClose">Close</button></div></dialog>
+<dialog class="lb" id="lb"><img id="lbImg" alt=""><div class="cap"><span id="lbCap"></span><span class="lbBtns"><button type="button" id="lbBefore" hidden>Show the starting point</button><button type="button" id="lbClose">Close</button></span></div></dialog>
 
 <style>
 .inv{padding-top:64px}
@@ -342,9 +356,15 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tile);color:var(--
   const sectionHTML = s => {
     let inner;
     if (s.portfolio) {
-      const pieces = s.portfolio.map((p, i) => `<li><button type="button" class="piece" data-i="${i}" aria-label="View ${esc(p.name)}"><img src="${esc(p.img)}" alt="" loading="lazy"></button><span>${esc(p.name)}</span></li>`).join('');
+      PORTFOLIO = s.portfolio.concat(s.archive || []);
+      const tile = (p, i) => `<li><button type="button" class="piece" data-i="${i}" aria-label="View ${esc(p.name)}"><img src="${esc(p.img)}" alt="" loading="lazy"></button><span>${esc(p.name)}</span></li>`;
+      const pieces = s.portfolio.map(tile).join('');
       inner = `<p class="lede">${esc(s.note || '')}${pieces ? ' Select a piece to see it larger.' : ''}</p><ul class="folio">${pieces || '<li class="empty"><div>First pieces coming soon</div></li>'}</ul>`;
-      PORTFOLIO = s.portfolio;
+      if (s.archive && s.archive.length) {
+        const id = `full${uid++}`;
+        inner += `<div class="full" id="${id}" hidden><p class="lede">Early work, kept for honesty rather than pride.</p><ul class="folio">${s.archive.map((p, j) => tile(p, s.portfolio.length + j)).join('')}</ul></div>
+          <div class="seg more-btn"><button type="button" class="fullBtn" data-label="early work" aria-pressed="false" aria-controls="${id}">Show early work</button></div>`;
+      }
     } else inner = s.groups ? tabs(s.groups, g => g.rows ? list(g.rows) : chips(g.items)) : list(s.rows);
     if (s.full) {
       const id = `full${uid++}`;
@@ -370,6 +390,15 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tile);color:var(--
       const p = PORTFOLIO[+piece.dataset.i];
       $('lbImg').src = p.img; $('lbImg').alt = p.name;
       $('lbCap').textContent = p.note ? `${p.name}. ${p.note}` : p.name;
+      const bb = $('lbBefore');
+      bb.hidden = !p.before;
+      bb.textContent = 'Show the starting point'; bb.dataset.state = 'after';
+      bb.onclick = () => {
+        const toBefore = bb.dataset.state === 'after';
+        $('lbImg').src = toBefore ? p.before : p.img;
+        bb.dataset.state = toBefore ? 'before' : 'after';
+        bb.textContent = toBefore ? 'Show the finished piece' : 'Show the starting point';
+      };
       try { $('lb').showModal(); } catch (err) { $('lb').setAttribute('open', ''); }
       return;
     }

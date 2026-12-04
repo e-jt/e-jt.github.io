@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -132,24 +133,32 @@ const SITE = {
         { name: 'Manga library', note: 'KMReader, exploring a self-hosted Komga or Kavita server with synced progress', year: 'Setup' },
       ]},
     ]},
-    { title: 'Portfolio', id: 'portfolio', note: 'Logos, identity and visual work.', portfolio: [
+    { title: 'Portfolio', id: 'portfolio', note: 'Visual work. Select a piece to see it larger.', portfolio: [
       // Add a piece: { name, note, img } — images live in the work/ folder.
       // before: 'work/x.jpg' adds a toggle in the large view to show an earlier version.
       { name: 'Memory is virtual', note: '3D collage of three scanned rooms, assembled in Blender, 2022', img: 'vm/final-render.jpg' },
       { name: 'Broken face scan', note: 'A failed 3D scan that became the starting point for Memory is virtual, 2022', img: 'vm/face-scan.jpg' },
-      { name: 'LIS Debating Society', note: 'Crest for a student society, 2023. A generated base image, with the lettering redrawn and the artwork cleaned up by me', img: 'work/lis-debating.jpg', before: 'work/lis-debating-base.jpg' },
-      { name: 'LIS Boxing Society', note: 'Crest for a student society, 2023. Generated base, recoloured, relettered and cleaned up by me', img: 'work/lis-boxing.jpg', before: 'work/lis-boxing-base.jpg' },
-      { name: 'LIS 5-a-side, Inter D FC', note: 'Crest for the LIS five-a-side team, 2023. Generated base, reworked and relettered by me', img: 'work/lis-5aside.jpg' },
-      { name: 'LIS Basketball', note: 'Crest for a student society, 2023. Generated base, cleaned up by me', img: 'work/lis-basketball.jpg', before: 'work/lis-basketball-base.jpg' },
-      { name: 'BMABOIS', note: 'Badge for a friend group, built around a lightning-bolt B', img: 'work/bmabois.jpg' },
-      { name: 'OSC', note: 'Wordmark', img: 'work/osc.jpg' },
-      { name: 'Faceless headshot', note: 'The avatar I use instead of a photo, and this site’s icon', img: 'work/headshot.jpg' },
-    ], archive: [
-      { name: 'Chair studies', note: 'Ten ways to draw one chair, from CalArts’ graphic design course on Coursera, which I didn’t finish', img: 'work/chair-studies.jpg' },
-      { name: 'Anime movie night', note: 'An early poster for a youth group event', img: 'work/movie-night.jpg' },
+    ], folders: [
+      { label: 'logos', intro: 'Logos, crests and badges.', items: [
+        { name: 'LIS Debating Society', note: 'Crest for a student society, 2023. A generated base image, with the lettering redrawn and the artwork cleaned up by me', img: 'work/lis-debating.jpg', before: 'work/lis-debating-base.jpg' },
+        { name: 'LIS Boxing Society', note: 'Crest for a student society, 2023. Generated base, recoloured, relettered and cleaned up by me', img: 'work/lis-boxing.jpg', before: 'work/lis-boxing-base.jpg' },
+        { name: 'LIS 5-a-side, Inter D FC', note: 'Crest for the LIS five-a-side team, 2023. Generated base, reworked and relettered by me', img: 'work/lis-5aside.jpg' },
+        { name: 'LIS Basketball', note: 'Crest for a student society, 2023. Generated base, cleaned up by me', img: 'work/lis-basketball.jpg', before: 'work/lis-basketball-base.jpg' },
+        { name: 'BMABOIS', note: 'Badge for a friend group, built around a lightning-bolt B', img: 'work/bmabois.jpg' },
+        { name: 'OSC', note: 'Wordmark', img: 'work/osc.jpg' },
+        { name: 'Faceless headshot', note: 'The avatar I use instead of a photo, and this site’s icon', img: 'work/headshot.jpg' },
+      ]},
+      { label: 'early work', intro: 'Early work, kept for honesty rather than pride.', items: [
+        { name: 'Chair studies', note: 'Ten ways to draw one chair, from CalArts’ graphic design course on Coursera, which I didn’t finish', img: 'work/chair-studies.jpg' },
+        { name: 'Anime movie night', note: 'An early poster for a youth group event', img: 'work/movie-night.jpg' },
+      ]},
     ]},
     { title: 'Writing', rows: [
-      { name: 'Superconcept and mental model appraisal', note: 'Is emergence a superconcept? Is survivorship bias? First, written without AI', year: '2022', links: [
+      { name: 'Superconcept and mental model appraisal', note: 'Superconcepts, mental models and where they overlap. First, written without AI', year: '2022', more: [
+        'A superconcept is an idea that starts in one discipline but proves useful far beyond it, a term from Alan Wilson’s writing on interdisciplinarity. A mental model is the internal picture of how the world works that we use to act in it.',
+        'The essay tests two candidates. Emergence, where simple parts interacting produce something none of them has alone, qualifies as a superconcept: it comes from systems theory and turns up in art and neuroscience. Survivorship bias doesn’t: it has no clear home discipline, but it works as a mental model because it is a cognitive bias, a systematic distortion in how we see.',
+        'It ends by separating the two: cognitive biases can be mental models, but not every mental model is a bias, since models are often conscious and deliberate while biases mostly run unnoticed.',
+      ], links: [
         { label: 'Read', url: 'superconcepts.html' },
         { label: 'PDF', url: 'superconcepts.pdf' },
       ]},
@@ -250,7 +259,7 @@ details[open] .n::after{transform:rotate(45deg)}
 .body p{margin:0 0 8px}
 .tabs{margin:2px 0 10px}
 .panel[hidden]{display:none}
-.more-btn{margin:0 0 10px;padding:0;background:none}
+.more-btn{margin:0 0 10px;padding:0;background:none;display:flex;flex-wrap:wrap;gap:6px}
 .more-btn button{background:var(--tint);color:var(--tint-ink)}
 .more-btn button:hover{color:var(--accent)}
 .full{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
@@ -359,15 +368,18 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
   const sectionHTML = s => {
     let inner;
     if (s.portfolio) {
-      PORTFOLIO = s.portfolio.concat(s.archive || []);
+      const folders = s.folders || [];
+      PORTFOLIO = s.portfolio.concat(...folders.map(f => f.items));
       const tile = (p, i) => `<li><button type="button" class="piece" data-i="${i}" aria-label="View ${esc(p.name)}"><img src="${esc(p.img)}" alt="" loading="lazy"></button><span>${esc(p.name)}</span></li>`;
-      const pieces = s.portfolio.map(tile).join('');
-      inner = `<p class="lede">${esc(s.note || '')}${pieces ? ' Select a piece to see it larger.' : ''}</p><ul class="folio">${pieces || '<li class="empty"><div>First pieces coming soon</div></li>'}</ul>`;
-      if (s.archive && s.archive.length) {
+      let n = s.portfolio.length, btns = '', panels = '';
+      for (const f of folders) {
         const id = `full${uid++}`;
-        inner = `<div class="seg more-btn"><button type="button" class="fullBtn" data-label="early work" aria-pressed="false" aria-controls="${id}">Show early work</button></div>`
-          + inner + `<div class="full" id="${id}" hidden><p class="lede">Early work, kept for honesty rather than pride.</p><ul class="folio">${s.archive.map((p, j) => tile(p, s.portfolio.length + j)).join('')}</ul></div>`;
+        btns += `<button type="button" class="fullBtn" data-label="${esc(f.label)}" aria-pressed="false" aria-controls="${id}">Show ${esc(f.label)}</button>`;
+        panels += `<div class="full" id="${id}" hidden><p class="lede">${esc(f.intro || '')}</p><ul class="folio">${f.items.map((p, j) => tile(p, n + j)).join('')}</ul></div>`;
+        n += f.items.length;
       }
+      inner = (btns ? `<div class="seg more-btn">${btns}</div>` : '')
+        + `<p class="lede">${esc(s.note || '')}</p><ul class="folio">${s.portfolio.map(tile).join('')}</ul>` + panels;
     } else inner = s.groups ? tabs(s.groups, g => g.rows ? list(g.rows) : chips(g.items)) : list(s.rows);
     if (s.full) {
       const id = `full${uid++}`;

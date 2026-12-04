@@ -153,18 +153,6 @@ const SITE = {
         { name: 'Anime movie night', note: 'An early poster for a youth group event', img: 'work/movie-night.jpg' },
       ]},
     ]},
-    { title: 'Writing', rows: [
-      { name: 'Superconcept and mental model appraisal', note: 'Superconcepts, mental models and where they overlap. First, written without AI', year: '2022', more: [
-        'A superconcept is an idea that starts in one discipline but proves useful far beyond it, a term from Alan Wilson’s writing on interdisciplinarity. A mental model is the internal picture of how the world works that we use to act in it.',
-        'The essay tests two candidates. Emergence, where simple parts interacting produce something none of them has alone, qualifies as a superconcept: it comes from systems theory and turns up in art and neuroscience. Survivorship bias doesn’t: it has no clear home discipline, but it works as a mental model because it is a cognitive bias, a systematic distortion in how we see.',
-        'It ends by separating the two: cognitive biases can be mental models, but not every mental model is a bias, since models are often conscious and deliberate while biases mostly run unnoticed.',
-      ], links: [
-        { label: 'Read', url: 'superconcepts.html' },
-        { label: 'PDF', url: 'superconcepts.pdf' },
-      ]},
-      { name: 'Dissertation', note: 'Social and existential anxiety in high-control religious groups: a mixed-methods study using Python and thematic analysis. First Class', year: '2024', private: true },
-      // { name: 'Podcast episode', note: 'Conversation recorded for my dissertation research', year: '2024', private: true },
-    ]},
     { title: 'Education', fullLabel: 'school and earlier', rows: [
       { name: 'ICAEW', note: 'Certificate in Finance, Accounting and Business (CFAB)', year: '2026', more: [
         'Six modules taken alongside the KPMG graduate programme: Accounting, Law, Business and Finance, Principles of Taxation, Management Information, and Assurance.',
@@ -184,23 +172,38 @@ const SITE = {
       { name: 'Brampton Manor Academy', note: 'A levels: Maths (A), Physics (B), Chemistry (B); Economics AS (A)', year: '2019' },
       { name: 'Brittons Academy', note: 'GCSEs: 7 at A*/A and 3 at B, including English and Maths at A', year: '2017' },
     ]},
-    { title: 'Volunteering', rows: [
-      { name: 'Spitalfields Crypt Trust', note: 'Shop volunteer', year: '2025' },
-      { name: 'Reformation Charity', note: 'Seven Sisters winter hike, fundraising for families in poverty', year: '2024' },
-      { name: 'Brampton MAC Club', note: 'Volunteer administrator: weekly activities, attendance, bookkeeping', year: '2017' },
-      { name: 'Brittons Academy', note: 'Senior House Prefect: house events and open days', year: '2016' },
-      { name: 'Brampton Manor Academy', note: 'Reading mentor, early-years reading and writing', year: '' },
+    { title: 'More', groups: [
+      { title: 'Writing', rows: [
+        { name: 'Superconcept and mental model appraisal', note: 'Superconcepts, mental models and where they overlap. First, written without AI', year: '2022', more: [
+          'A superconcept is an idea that starts in one discipline but proves useful far beyond it, a term from Alan Wilson’s writing on interdisciplinarity. A mental model is the internal picture of how the world works that we use to act in it.',
+          'The essay tests two candidates. Emergence, where simple parts interacting produce something none of them has alone, qualifies as a superconcept: it comes from systems theory and turns up in art and neuroscience. Survivorship bias doesn’t: it has no clear home discipline, but it works as a mental model because it is a cognitive bias, a systematic distortion in how we see.',
+          'It ends by separating the two: cognitive biases can be mental models, but not every mental model is a bias, since models are often conscious and deliberate while biases mostly run unnoticed.',
+        ], links: [
+          { label: 'Read', url: 'superconcepts.html' },
+          { label: 'PDF', url: 'superconcepts.pdf' },
+        ]},
+        { name: 'Dissertation', note: 'Social and existential anxiety in high-control religious groups: a mixed-methods study using Python and thematic analysis. First Class', year: '2024', private: true },
+        // { name: 'Podcast episode', note: 'Conversation recorded for my dissertation research', year: '2024', private: true },
+          ]},
+      { title: 'Volunteering', rows: [
+        { name: 'Spitalfields Crypt Trust', note: 'Shop volunteer', year: '2025' },
+        { name: 'Reformation Charity', note: 'Seven Sisters winter hike, fundraising for families in poverty', year: '2024' },
+        { name: 'Brampton MAC Club', note: 'Volunteer administrator: weekly activities, attendance, bookkeeping', year: '2017' },
+        { name: 'Brittons Academy', note: 'Senior House Prefect: house events and open days', year: '2016' },
+        { name: 'Brampton Manor Academy', note: 'Reading mentor, early-years reading and writing', year: '' },
+          ]},
+      { title: 'Awards', rows: [
+        { name: 'Jack Petchey Outstanding Achievement Awards', note: 'Academic achievement and public speaking', year: '2017' },
+        { name: 'BMW and Berlin Marathon Art Award', note: 'Art award, Year 9', year: '2014' },
+          ]},
     ]},
-    { title: 'Awards', rows: [
-      { name: 'Jack Petchey Outstanding Achievement Awards', note: 'Academic achievement and public speaking', year: '2017' },
-      { name: 'BMW and Berlin Marathon Art Award', note: 'Art award, Year 9', year: '2014' },
-    ]},
-    { title: 'Interests', groups: [
+    { title: 'Interests', fold: true, hint: 'Create, build, think, live', groups: [
       { title: 'Create', items: ['Logo and identity design', 'Drawing', 'Video editing', 'Piano and music', 'Galleries'] },
       { title: 'Build', items: ['AI and small tools', 'Making and tinkering', 'Engineering', 'Entrepreneurship', 'Self-hosting'] },
       { title: 'Think', items: ['Logic and philosophy', 'Complexity and systems', 'Languages'] },
       { title: 'Live', items: ['Fitness', 'Ultralight and one-bag', 'Games'] },
     ]},
+    { title: 'Inventory', fold: true, hint: 'What I carry, and what I’m saving for', inventory: true },
   ],
   inventory: [
     { title: 'Carry', items: [
@@ -245,7 +248,16 @@ const SITE = {
 
 <style>
 .sec{padding-top:48px}
-.sec>h2,.inv h2,.foot h2{font-size:inherit;font-weight:600;margin:0 0 12px}
+.sec>h2,.foot h2,.fold>summary h2{font-size:inherit;font-weight:600;margin:0 0 12px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.ctl .seg{margin:0}
+.fold>summary{display:flex;align-items:baseline;gap:10px;list-style:none;cursor:pointer;margin:0 0 12px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0}
+.fold>summary::after{content:"+";order:1;color:var(--mute);transition:transform .2s}
+.fold>summary .hint{order:2;color:var(--mute);font-size:15px}
+.fold[open]>summary::after{transform:rotate(45deg)}
+.fold>summary:hover h2{color:var(--accent)}
 .rows{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:9px 0;text-decoration:none}
 a.row:hover .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -259,7 +271,7 @@ details[open] .n::after{transform:rotate(45deg)}
 .body p{margin:0 0 8px}
 .tabs{margin:2px 0 10px}
 .panel[hidden]{display:none}
-.more-btn{margin:0 0 10px;padding:0;background:none;display:flex;flex-wrap:wrap;gap:6px}
+.more-btn{margin:0;padding:0;background:none;display:flex;flex-wrap:wrap;gap:6px}
 .more-btn button{background:var(--tint);color:var(--tint-ink)}
 .more-btn button:hover{color:var(--accent)}
 .full{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
@@ -289,11 +301,8 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
 <dialog class="lb" id="lb"><img id="lbImg" alt=""><div class="cap"><span id="lbCap"></span><span class="lbBtns"><button type="button" id="lbBefore" hidden>Show the starting point</button><button type="button" id="lbClose">Close</button></span></div></dialog>
 
 <style>
-.inv{padding-top:64px}
-.inv .head{max-width:620px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
-.inv .head p{color:var(--mute);font-size:15px;margin:0 0 16px}
-.inv h3{font-size:15px;font-weight:400;color:var(--mute);margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:6px;max-width:620px;margin:0 auto 28px;padding:0 max(20px,env(safe-area-inset-left,0px)) 0 calc(max(20px,env(safe-area-inset-left,0px)) + clamp(0px,6vw,40px))}
+.inv-h{font-size:15px;font-weight:400;color:var(--mute);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:6px;margin:0 0 24px}
 .tile{margin:0}
 .pic{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;overflow:hidden;border-radius:4px}
 .pic svg,.pic img{width:62%;height:62%;object-fit:contain;image-rendering:pixelated;transition:transform .35s steps(3)}
@@ -304,10 +313,6 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
 .tile figcaption span{display:block;color:var(--mute)}
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="inv" aria-labelledby="inv-h">
-  <div class="head"><h2 id="inv-h">Inventory</h2><p class="ind">Things I carry and use, and a few I’m saving for.</p></div>
-  <div id="inventory"></div>
-</section>
 
 <style>
 .foot{padding-top:48px;padding-bottom:max(56px,env(safe-area-inset-bottom,0px))}
@@ -319,7 +324,7 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
 <footer class="wrap foot">
   <h2>Contact</h2>
   <div class="links ind" id="links"></div>
-  <div class="type ind">
+  <div class="type">
     <p>Typeface</p>
     <div class="seg" id="fonts" role="group" aria-label="Typeface">
       <button type="button" data-f="sf">San Francisco</button>
@@ -344,6 +349,51 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
   $('name').textContent = SITE.name;
   $('intro').innerHTML = SITE.intro.map(p => `<p>${esc(p)}</p>`).join('');
 
+  /* ---------- inventory: 8-bit sprites on a 24 x 24 grid ---------- */
+  const TONES = {
+    black:   { a: '#2b2b2b', b: '#1a1a1a', c: '#4a4a4a', k: '#070707' },
+    grey:    { a: '#6a6e74', b: '#4c5055', c: '#8d9197', k: '#222426' },
+    leather: { a: '#8a5a3a', b: '#673f27', c: '#ad7650', k: '#331d10' },
+    silver:  { a: '#cfd1d4', b: '#a8abaf', c: '#eeeff1', k: '#6d7075' },
+  };
+  const FIXED = { s: '#111214', g: '#9a9a9a', r: '#e5484d' };
+  const laptopBase = [[3,19,18,1,'o'],[2,16,20,2,'a'],[2,16,20,1,'c'],[3,18,18,1,'b'],[10,16,4,1,'b']];
+  const SPRITES = {
+    dragonfly: () => {
+      const p = [[5,22,14,1,'o'],[6,6,12,16,'k'],[7,7,10,14,'a'],[14,7,3,14,'b'],[7,7,1,13,'c'],
+        [6,2,12,5,'k'],[7,3,10,3,'b'],[7,3,10,1,'c'],[7,5,10,1,'k'],
+        [3,3,3,1,'g'],[18,3,3,1,'g'],[5,4,1,8,'g'],[18,4,1,8,'g'],[11,8,2,2,'g'],[8,11,8,1,'c']];
+      for (let y = 12; y < 20; y++) for (let x = 8; x < 16; x++) p.push([x, y, 1, 1, (x + y) % 2 ? 'k' : 'b']);
+      return p;
+    },
+    nile: () => {
+      const p = [[5,22,14,1,'o'],[10,1,4,1,'k'],[9,2,1,3,'k'],[14,2,1,3,'k'],
+        [8,4,8,1,'k'],[7,5,10,1,'k'],[6,6,12,15,'k'],[7,21,10,1,'k'],
+        [8,5,8,1,'a'],[7,6,10,15,'a'],[14,6,3,15,'b'],[13,5,3,1,'b'],[7,7,1,11,'c'],[8,6,2,1,'c'],[8,20,8,1,'b']];
+      for (let i = 0; i < 10; i++) p.push([7 + i, 15 - Math.floor(i * 0.6), 1, 1, 'k']);
+      return p;
+    },
+    mac: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[6,6,3,1,'g'],[6,7,1,1,'g'],...laptopBase],
+    gaming: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[7,12,2,2,'g'],[9,10,2,4,'g'],[11,11,2,3,'g'],[13,12,4,2,'g'],[15,6,2,2,'g'],
+      ...laptopBase,[6,17,12,1,'r']],
+    framework: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[11,9,2,2,'g'],[10,10,1,1,'g'],[13,10,1,1,'g'],
+      ...laptopBase,[3,17,2,1,'k'],[6,17,2,1,'k'],[16,17,2,1,'k'],[19,17,2,1,'k']],
+  };
+  const sprite = it => {
+    if (it.img) return `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">`;
+    const make = SPRITES[it.sprite];
+    if (!make) return '';
+    const t = TONES[it.tone] || TONES.black;
+    const rects = make().map(([x, y, w, h, k]) => k === 'o'
+      ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="currentColor" opacity=".15"/>`
+      : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${t[k] || FIXED[k]}"/>`).join('');
+    return `<svg viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="${esc(it.name)}">${rects}</svg>`;
+  };
+  const invTile = it => `<figure class="tile"><div class="pic">${sprite(it)}</div><figcaption>${esc(it.name)}${it.note ? `<span>${esc(it.note)}</span>` : ''}</figcaption></figure>`;
+  function inventoryHTML() {
+    return SITE.inventory.map(g => `<h3 class="inv-h">${esc(g.title)}</h3><div class="grid${g.want ? ' want' : ''}">${g.items.map(invTile).join('')}</div>`).join('');
+  }
+
   /* ---------- rows ---------- */
   const row = r => {
     const extra = r.private ? `<span class="priv">Private, available on request: <a href="${mail}">${esc(SITE.email)}</a></span>` : '';
@@ -357,16 +407,24 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
   let uid = 0;
   const tabs = (groups, body) => {
     const id = `t${uid++}`;
-    return `<div class="seg tabs" role="tablist">${groups.map((g, i) =>
-      `<button type="button" role="tab" id="${id}-b${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}">${esc(g.title)}</button>`).join('')}</div>` +
-      groups.map((g, i) => `<div class="panel" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-b${i}"${i ? ' hidden' : ''}>${body(g)}</div>`).join('');
+    return {
+      bar: `<div class="seg tabs" role="tablist">${groups.map((g, i) =>
+        `<button type="button" role="tab" id="${id}-b${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}">${esc(g.title)}</button>`).join('')}</div>`,
+      panels: groups.map((g, i) => `<div class="panel" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-b${i}"${i ? ' hidden' : ''}>${body(g)}</div>`).join(''),
+    };
   };
-  const section = (title, inner, id) => `<section class="sec"${id ? ` id="${esc(id)}"` : ''}><h2>${esc(title)}</h2><div class="ind">${inner}</div></section>`;
+  const showBtn = (label, id) => `<button type="button" class="fullBtn" data-label="${esc(label)}" aria-pressed="false" aria-controls="${id}">Show ${esc(label)}</button>`;
+  const section = (s, controls, inner) => {
+    const id = s.id ? ` id="${esc(s.id)}"` : '';
+    const ctl = controls ? `<div class="ctl">${controls}</div>` : '';
+    if (s.fold) return `<details class="sec fold"${id}><summary><h2>${esc(s.title)}</h2>${s.hint ? `<span class="hint">${esc(s.hint)}</span>` : ''}</summary>${ctl}<div class="ind">${inner}</div></details>`;
+    return `<section class="sec"${id}><h2>${esc(s.title)}</h2>${ctl}<div class="ind">${inner}</div></section>`;
+  };
 
   let PORTFOLIO = [];
   const chips = items => `<ul class="chips">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
   const sectionHTML = s => {
-    let inner;
+    let inner = '', controls = '';
     if (s.portfolio) {
       const folders = s.folders || [];
       PORTFOLIO = s.portfolio.concat(...folders.map(f => f.items));
@@ -374,19 +432,24 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
       let n = s.portfolio.length, btns = '', panels = '';
       for (const f of folders) {
         const id = `full${uid++}`;
-        btns += `<button type="button" class="fullBtn" data-label="${esc(f.label)}" aria-pressed="false" aria-controls="${id}">Show ${esc(f.label)}</button>`;
+        btns += showBtn(f.label, id);
         panels += `<div class="full" id="${id}" hidden><p class="lede">${esc(f.intro || '')}</p><ul class="folio">${f.items.map((p, j) => tile(p, n + j)).join('')}</ul></div>`;
         n += f.items.length;
       }
-      inner = (btns ? `<div class="seg more-btn">${btns}</div>` : '')
-        + `<p class="lede">${esc(s.note || '')}</p><ul class="folio">${s.portfolio.map(tile).join('')}</ul>` + panels;
-    } else inner = s.groups ? tabs(s.groups, g => g.rows ? list(g.rows) : chips(g.items)) : list(s.rows);
+      if (btns) controls = `<div class="seg more-btn">${btns}</div>`;
+      inner = `<p class="lede">${esc(s.note || '')}</p><ul class="folio">${s.portfolio.map(tile).join('')}</ul>` + panels;
+    } else if (s.inventory) {
+      inner = inventoryHTML();
+    } else if (s.groups) {
+      const t = tabs(s.groups, g => g.rows ? list(g.rows) : chips(g.items));
+      controls = t.bar; inner = t.panels;
+    } else inner = list(s.rows);
     if (s.full) {
       const id = `full${uid++}`;
-      inner = `<div class="seg more-btn"><button type="button" class="fullBtn" data-label="${esc(s.fullLabel || 'more')}" aria-pressed="false" aria-controls="${id}">Show ${esc(s.fullLabel || 'more')}</button></div>`
-        + inner + `<div class="full" id="${id}" hidden>${list(s.full)}</div>`;
+      controls += `<div class="seg more-btn">${showBtn(s.fullLabel || 'more', id)}</div>`;
+      inner += `<div class="full" id="${id}" hidden>${list(s.full)}</div>`;
     }
-    return section(s.title, inner, s.id);
+    return section(s, controls, inner);
   };
   $('sections').innerHTML = SITE.sections.map(sectionHTML).join('');
 
@@ -430,51 +493,6 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
   const lb = $('lb');
   $('lbClose').addEventListener('click', () => { try { lb.close(); } catch (err) { lb.removeAttribute('open'); } });
   lb.addEventListener('click', e => { if (e.target === lb) { try { lb.close(); } catch (err) {} } });
-
-  /* ---------- inventory: 8-bit sprites on a 24 x 24 grid ---------- */
-  const TONES = {
-    black:   { a: '#2b2b2b', b: '#1a1a1a', c: '#4a4a4a', k: '#070707' },
-    grey:    { a: '#6a6e74', b: '#4c5055', c: '#8d9197', k: '#222426' },
-    leather: { a: '#8a5a3a', b: '#673f27', c: '#ad7650', k: '#331d10' },
-    silver:  { a: '#cfd1d4', b: '#a8abaf', c: '#eeeff1', k: '#6d7075' },
-  };
-  const FIXED = { s: '#111214', g: '#9a9a9a', r: '#e5484d' };
-  const laptopBase = [[3,19,18,1,'o'],[2,16,20,2,'a'],[2,16,20,1,'c'],[3,18,18,1,'b'],[10,16,4,1,'b']];
-  const SPRITES = {
-    dragonfly: () => {
-      const p = [[5,22,14,1,'o'],[6,6,12,16,'k'],[7,7,10,14,'a'],[14,7,3,14,'b'],[7,7,1,13,'c'],
-        [6,2,12,5,'k'],[7,3,10,3,'b'],[7,3,10,1,'c'],[7,5,10,1,'k'],
-        [3,3,3,1,'g'],[18,3,3,1,'g'],[5,4,1,8,'g'],[18,4,1,8,'g'],[11,8,2,2,'g'],[8,11,8,1,'c']];
-      for (let y = 12; y < 20; y++) for (let x = 8; x < 16; x++) p.push([x, y, 1, 1, (x + y) % 2 ? 'k' : 'b']);
-      return p;
-    },
-    nile: () => {
-      const p = [[5,22,14,1,'o'],[10,1,4,1,'k'],[9,2,1,3,'k'],[14,2,1,3,'k'],
-        [8,4,8,1,'k'],[7,5,10,1,'k'],[6,6,12,15,'k'],[7,21,10,1,'k'],
-        [8,5,8,1,'a'],[7,6,10,15,'a'],[14,6,3,15,'b'],[13,5,3,1,'b'],[7,7,1,11,'c'],[8,6,2,1,'c'],[8,20,8,1,'b']];
-      for (let i = 0; i < 10; i++) p.push([7 + i, 15 - Math.floor(i * 0.6), 1, 1, 'k']);
-      return p;
-    },
-    mac: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[6,6,3,1,'g'],[6,7,1,1,'g'],...laptopBase],
-    gaming: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[7,12,2,2,'g'],[9,10,2,4,'g'],[11,11,2,3,'g'],[13,12,4,2,'g'],[15,6,2,2,'g'],
-      ...laptopBase,[6,17,12,1,'r']],
-    framework: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[11,9,2,2,'g'],[10,10,1,1,'g'],[13,10,1,1,'g'],
-      ...laptopBase,[3,17,2,1,'k'],[6,17,2,1,'k'],[16,17,2,1,'k'],[19,17,2,1,'k']],
-  };
-  const sprite = it => {
-    if (it.img) return `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">`;
-    const make = SPRITES[it.sprite];
-    if (!make) return '';
-    const t = TONES[it.tone] || TONES.black;
-    const rects = make().map(([x, y, w, h, k]) => k === 'o'
-      ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="currentColor" opacity=".15"/>`
-      : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${t[k] || FIXED[k]}"/>`).join('');
-    return `<svg viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="${esc(it.name)}">${rects}</svg>`;
-  };
-  const tile = it => `<figure class="tile"><div class="pic">${sprite(it)}</div><figcaption>${esc(it.name)}${it.note ? `<span>${esc(it.note)}</span>` : ''}</figcaption></figure>`;
-  $('inventory').innerHTML = SITE.inventory.map(g => `
-    <div class="head"><h3 class="ind">${esc(g.title)}</h3></div>
-    <div class="grid${g.want ? ' want' : ''}">${g.items.map(tile).join('')}</div>`).join('');
 
   /* ---------- contact + footer ---------- */
   $('links').innerHTML = [`<a href="${mail}">${esc(SITE.email)}</a>`]

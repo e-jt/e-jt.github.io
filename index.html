@@ -13,7 +13,7 @@
 try {
   const r = document.documentElement, t = localStorage.getItem('theme'), f = localStorage.getItem('font');
   if (t) r.dataset.theme = t;
-  if (f) r.dataset.font = f;
+  if (f && f !== 'arial' && f !== 'sf') r.dataset.font = f;
 } catch (e) {}
 </script>
 <style>
@@ -26,7 +26,6 @@ try {
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f2f2f2,#1f1f1f);--sel:light-dark(#ffffff,#3a3a3a);--bulb:light-dark(#f5cf4a,transparent);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;--accent:#f0641e;--tint:light-dark(#fbebe1,#2b1d14);--tint-ink:light-dark(#b4470f,#ff9b5e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
-:root[data-font=arial]{--font:Arial,"Helvetica Neue",sans-serif}
 :root[data-font=helvetica]{--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
 :root[data-font=mono]{--font:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -63,9 +62,9 @@ const SITE = {
   name: 'Ethan T.',
   place: 'London',
   intro: [
-    'Analyst in tech M&A advisory in London, working on what happens to a company’s systems when it’s bought, sold or split.',
     'Generalist: founding cohort at the London Interdisciplinary School, with work across deal advisory, data, strategy, sustainability and hospitality.',
-    'Outside work: logos, drawing, piano and video, small tools, and modifying gear while owning less.',
+    'Currently an analyst in tech M&A advisory in London, working on what happens to a company’s systems when it’s bought, sold or split.',
+    'Outside work: design (graphics), development (physical gear and virtual tools) and music.',
   ],
   email: 'etpalan@gmail.com',
   links: [
@@ -74,7 +73,7 @@ const SITE = {
     // { label: 'Figma',  url: 'https://www.figma.com/@your-handle' },
   ],
   sections: [
-    { title: 'Work', fullLabel: 'full CV', rows: [
+    { title: 'Experience', fullLabel: 'full CV', rows: [
       { name: 'KPMG', note: 'Analyst, Tech in M&A, Deal Advisory', year: '2024 – Present', more: [
         'Part of the Technology in M&A Centre of Excellence, within The Strategy Group in KPMG UK Deal Advisory.',
         'I’ve supported technology advisory across IPO readiness, integration and separation: assessing a manufacturer’s technology organisation and third-party suppliers, supporting integration planning and synergy analysis with the Core Deal Synergy Team, and supporting a sign-to-close technology separation.',
@@ -89,9 +88,6 @@ const SITE = {
         'The brief: how could Ignite use NFTs in its marketing strategy? I researched NFTs, Web3 and DeFi alongside the digital-agency market, and presented the options to the team.',
       ]},
     ], full: [
-      { name: 'Reselling', note: 'Independent: sourcing and reselling clothing and tech', year: 'Present', more: [
-        'Sourced clothing from overseas and second-hand tech, including charity-shop finds, and resold them on Vinted, eBay and Facebook Marketplace. I stopped when packing and posting got hard to fit around a full-time job.',
-      ]},
       { name: 'Royal College of Art', note: 'Studio Associate on a friend’s Digital Direction project', year: '2026', more: [
         'Assisted on Bodyware, a jewellery project exhibited at Frameless Lates with the RCA’s Digital Direction programme. It turns motion data from a performer into evolving digital structures that inform handmade jewellery.',
       ]},
@@ -105,9 +101,40 @@ const SITE = {
         'Scheduling, invoicing and customer communication, alongside hands-on refurbishment and maintenance work. July to September 2016.',
       ]},
     ]},
-    { title: 'Projects', id: 'projects', groups: [
+    { title: 'Education', groups: [
+      { title: 'Education', rows: [
+        { name: 'ICAEW', note: 'Certificate in Finance, Accounting and Business (CFAB), taken on the KPMG graduate scheme', year: '2026', more: [
+          'Studied alongside work as part of KPMG’s graduate programme. The six modules (Accounting, Law, Business and Finance, Principles of Taxation, Management Information, and Assurance) are the ACA’s Certificate Level, so they count towards the ACA if I continue.',
+        ]},
+        { name: 'London Interdisciplinary School', note: 'BASc Interdisciplinary Problems and Methods, founding cohort', year: '2024', more: [
+          'LIS opened in 2021 as the UK’s first purpose-built interdisciplinary university, and I was in its very first cohort: the first to complete its degree in Interdisciplinary Problems and Methods.',
+          'The BASc is in the same family as UCL’s Arts and Sciences degree, but more radical: there are no majors. Each year is built around real problems, such as inequality and sustainability, with quantitative and qualitative methods taught alongside them. The final year adds mixed-methods research, complexity and interdisciplinary synthesis.',
+          '2:1 overall with a First-Class final year and dissertation. LIS became part of emlyon business school in 2026.',
+        ]},
+        { name: 'Brampton Manor Academy', note: 'A levels: Maths (A), Physics (B), Chemistry (B); Economics AS (A)', year: '2019', more: [
+          'A highly selective sixth form: applicants needed an average GCSE grade of around 6.5 to 7 to be considered.',
+        ]},
+        { name: 'Brittons Academy', note: 'GCSEs: 7 at A*/A and 3 at B, including English and Maths at A', year: '2017', more: [
+          'The school was rated Requires Improvement while I was there. I still finished in the top five of my year group.',
+        ]},
+      ]},
+      { title: 'Courses', rows: [
+        { name: 'Re:Coded', note: 'UX/UI design bootcamp', year: '2024', more: [
+          'Four months of UX/UI design: user research, wireframing, prototyping and design systems in Figma, ending in a six-week high-fidelity prototype project.',
+          'Included a UX hackathon with Perk, formerly TravelPerk.',
+        ]},
+        { name: 'Google, via Coursera', note: 'UX Design and Project Management certificates', year: '2023' },
+        { name: 'QA', note: 'Digital skills bootcamp, coding', year: '' },
+      ]},
+      { title: 'Extracurricular', rows: [
+        { name: 'Brampton MAC Club', note: 'Volunteer administrator: weekly activities, attendance, bookkeeping', year: '2017' },
+        { name: 'Brittons Academy', note: 'Senior House Prefect: house events and open days', year: '2016' },
+        { name: 'Brampton Manor Academy', note: 'Reading mentor, early-years reading and writing', year: '' },
+      ]},
+    ]},
+    { title: 'Endeavours', sub: 'Projects', id: 'projects', groups: [
       { title: 'Digital', fullLabel: 'experiments', rows: [
-        { name: 'Colonist.io assistant', note: 'Firefox extension that tracks and coaches online Catan', year: '2026', more: [
+        { name: 'Colonist.io assistant', note: 'Firefox extension that tracks and coaches online Catan', year: '2026', video: { src: 'colonist/demo.mp4', poster: 'colonist/poster.jpg', caption: 'The helper panel tracking every hand live, then switching to the Coach tab for next-turn moves.' }, more: [
           'Live game tracking, placement scoring and a decision engine, plus game recording for review.',
           'Built through many iterations with ChatGPT and Claude, keeping a versioned archive of releases and testing changes against recorded games.',
         ]},
@@ -120,56 +147,26 @@ const SITE = {
         { name: 'Game streaming', note: 'Sunshine and Moonlight, from the gaming laptop to an iPad', year: 'Setup' },
         { name: 'Manga library', note: 'KMReader, exploring a self-hosted Komga or Kavita server with synced progress', year: 'Setup' },
       ]},
-      { title: 'Physical', rows: [
+      { title: 'Physical', fullLabel: 'ideas', rows: [
+        { name: 'Reselling', note: 'Sourcing and reselling clothing and tech', year: 'Present', more: [
+          'Sourced clothing from overseas and second-hand tech, including charity-shop finds, and resold them on Vinted, eBay and Facebook Marketplace.',
+          'Scaled it to around £1.5k to £2k in profit. It runs smaller now, since packing and posting is hard to fit around a full-time job.',
+        ]},
         { name: 'Nile hybrid', note: 'In progress: merging two Côte&Ciel Niles into one', year: '2026', more: [
           'Moving the leather shell of a Nile Alias onto a nylon Nile Obsidian, to keep the patina and gain the hidden hood and pockets.',
         ]},
         { name: 'Wallet mod', note: 'A Nike wallet attached to a North Face backpack', year: '' },
+      ], full: [
         { name: 'My own pack', note: 'Inspired by the ULA Dragonfly and Filip Raboch; researching Dyneema leather', year: 'Idea' },
       ]},
-      { title: 'Visual', id: 'portfolio', visual: {
-        feature: { name: 'Memory is virtual', note: '3D collage, 85.5%', img: 'vm/final-render.jpg', url: 'visual-methods.html' },
-        // Folders open as a grid underneath. Add a piece: { name, note, img }; before: 'work/x.jpg' adds a before/after toggle.
-        folders: [
-          { label: 'Logos', note: 'Crests, badges and wordmarks', cover: 'work/lis-debating.jpg', items: [
-            { name: 'LIS Debating Society', note: 'Crest for a student society, 2023. A generated base image, with the lettering redrawn and the artwork cleaned up by me', img: 'work/lis-debating.jpg', before: 'work/lis-debating-base.jpg' },
-            { name: 'LIS Boxing Society', note: 'Crest for a student society, 2023. Generated base, recoloured, relettered and cleaned up by me', img: 'work/lis-boxing.jpg', before: 'work/lis-boxing-base.jpg' },
-            { name: 'LIS 5-a-side, Inter D FC', note: 'Crest for the LIS five-a-side team, 2023. Generated base, reworked and relettered by me', img: 'work/lis-5aside.jpg' },
-            { name: 'LIS Basketball', note: 'Crest for a student society, 2023. Generated base, cleaned up by me', img: 'work/lis-basketball.jpg', before: 'work/lis-basketball-base.jpg' },
-            { name: 'BMABOIS', note: 'Badge for a friend group, built around a lightning-bolt B', img: 'work/bmabois.jpg' },
-            { name: 'OSC', note: 'Wordmark', img: 'work/osc.jpg' },
-          ]},
-          { label: 'Early work', note: 'Kept for honesty, not pride', cover: 'work/chair-studies.jpg', items: [
-            { name: 'Chair studies', note: 'Ten ways to draw one chair, from CalArts’ graphic design course on Coursera, which I didn’t finish', img: 'work/chair-studies.jpg' },
-            { name: 'Anime movie night', note: 'An early poster for a youth group event', img: 'work/movie-night.jpg' },
-          ]},
-        ],
-      }},
+      { title: 'Visual', id: 'portfolio', visual: [
+        // Three tiles: a link (url), a piece that opens large (img only), or the on-request tile (request: true).
+        { name: 'Memory is virtual', note: '3D collage, 85.5%', img: 'vm/final-render.jpg', url: 'visual-methods.html' },
+        { name: 'Broken face scan', note: 'Where that project started', img: 'vm/face-scan.jpg', full: 'A failed 3D scan that became the starting point for Memory is virtual, 2022' },
+        { name: 'Graphics work', note: 'Logos and posters, available on request', request: true },
+      ]},
     ]},
-    { title: 'Education', fullLabel: 'certificates and school', rows: [
-      { name: 'ICAEW', note: 'Certificate in Finance, Accounting and Business (CFAB), taken on the KPMG graduate scheme', year: '2026', more: [
-        'Studied alongside work as part of KPMG’s graduate programme. The six modules (Accounting, Law, Business and Finance, Principles of Taxation, Management Information, and Assurance) are the ACA’s Certificate Level, so they count towards the ACA if I continue.',
-      ]},
-      { name: 'London Interdisciplinary School', note: 'BASc Interdisciplinary Problems and Methods, founding cohort', year: '2024', more: [
-        'LIS opened in 2021 as the UK’s first purpose-built interdisciplinary university, and I was in its very first cohort: the first to complete its degree in Interdisciplinary Problems and Methods.',
-        'The BASc is in the same family as UCL’s Arts and Sciences degree, but more radical: there are no majors. Each year is built around real problems, such as inequality and sustainability, with quantitative and qualitative methods taught alongside them. The final year adds mixed-methods research, complexity and interdisciplinary synthesis.',
-        '2:1 overall with a First-Class final year and dissertation. LIS became part of emlyon business school in 2026.',
-      ]},
-      { name: 'Brampton Manor Academy', note: 'A levels: Maths (A), Physics (B), Chemistry (B); Economics AS (A)', year: '2019' },
-    ], full: [
-      { name: 'Re:Coded', note: 'UX/UI design bootcamp', year: '2024', more: [
-        'Four months of UX/UI design: user research, wireframing, prototyping and design systems in Figma, ending in a six-week high-fidelity prototype project.',
-        'Included a UX hackathon with Perk, formerly TravelPerk.',
-      ]},
-      { name: 'Google, via Coursera', note: 'UX Design and Project Management certificates', year: '2023' },
-      { name: 'QA', note: 'Digital skills bootcamp, coding', year: '' },
-      { name: 'Brittons Academy', note: 'GCSEs: 7 at A*/A and 3 at B, including English and Maths at A', year: '2017' },
-      { name: 'Brittons Academy', note: 'Senior House Prefect: house events and open days', year: '2016' },
-      { name: 'Brampton Manor Academy', note: 'Reading mentor, early-years reading and writing', year: '' },
-      { name: 'Jack Petchey Outstanding Achievement Awards', note: 'Academic achievement and public speaking', year: '2017' },
-      { name: 'BMW and Berlin Marathon Art Award', note: 'Art award, Year 9', year: '2014' },
-    ]},
-    { title: 'More', groups: [
+    { title: 'Etc', groups: [
       { title: 'Writing', rows: [
         { name: 'Superconcept and mental model appraisal', note: 'Superconcepts, mental models and where they overlap. First, written without AI', year: '2022', more: [
           'A superconcept is an idea that starts in one discipline but proves useful far beyond it, a term from Alan Wilson’s writing on interdisciplinarity. A mental model is the internal picture of how the world works that we use to act in it.',
@@ -185,13 +182,13 @@ const SITE = {
       { title: 'Volunteering', rows: [
         { name: 'Spitalfields Crypt Trust', note: 'Shop volunteer', year: '2025' },
         { name: 'Reformation Charity', note: 'Seven Sisters winter hike, fundraising for families in poverty', year: '2024' },
-        { name: 'Brampton MAC Club', note: 'Volunteer administrator: weekly activities, attendance, bookkeeping', year: '2017' },
       ]},
-      { title: 'Interests', inventory: true, items: [
-        'Design and logos', 'Drawing and galleries', 'Piano, music and video',
-        'AI and small tools', 'Making and engineering', 'Entrepreneurship',
-        'Logic and philosophy', 'Languages', 'Fitness and one-bag',
+      { title: 'Awards', rows: [
+        { name: 'Jack Petchey Outstanding Achievement Awards', note: 'Academic achievement and public speaking', year: '2017' },
+        { name: 'BMW and Berlin Marathon Art Award', note: 'Art award, Year 9', year: '2014' },
       ]},
+      { title: 'Interests', items: ['Design', 'Drawing', 'Music', 'Development', 'Making', 'Entrepreneurship', 'Logic', 'Languages', 'Minimalism'] },
+      { title: 'Inventory', inventory: true },
     ]},
   ],
   inventory: [
@@ -200,7 +197,7 @@ const SITE = {
       { name: 'Côte&Ciel, Nile Alias', sprite: 'nile', tone: 'leather' },
       { name: 'Côte&Ciel, Nile Obsidian', sprite: 'nile', tone: 'black' },
       { name: 'Mac', sprite: 'mac', tone: 'silver' },
-      { name: 'Windows laptop', note: 'For games', sprite: 'gaming', tone: 'black' },
+      { name: 'ASUS, F15', note: 'For games', sprite: 'gaming', tone: 'black' },
     ]},
     { title: 'Wishlist', want: true, items: [
       { name: 'Framework, Laptop 16', note: 'Maxed out, bought outright', sprite: 'framework', tone: 'silver' },
@@ -288,6 +285,16 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
 .bullets li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--accent);border-radius:1px}
 .ind .chips,.ind .folio,.ind .grid,.ind .inv-h,.ind .covers{margin-left:calc(-1 * clamp(0px,6vw,40px))}
 .ctl .more-btn[hidden]{display:none}
+h2 .sub{font-weight:400;color:var(--mute);margin-left:6px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;flex:none}
+@media (max-width:520px){.tabs button{padding:4px 10px}}
+.demo{margin:4px 0 14px}
+.demo video{display:block;width:100%;aspect-ratio:1108/576;border-radius:10px;background:#111}
+.demo figcaption{font-size:14px;color:var(--mute);padding-top:7px}
+.cimg.ask{display:grid;place-items:center;background:transparent;outline:1px dashed var(--mute);outline-offset:-1px;color:var(--mute);font-size:14px;text-align:center;line-height:1.35}
+.cover:hover .cimg.ask{color:var(--accent);outline-color:var(--accent)}
 .panel .covers~.full{border-top:0;padding-top:0}
 .covers{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .cover{display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
@@ -302,7 +309,7 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
 .inv-h.sub{margin-top:28px;color:var(--ink);font-weight:600}
 .inv-h .hint{font-weight:400;color:var(--mute);margin-left:8px}
 @media (max-width:520px){.covers{gap:6px}.cs{display:none}}
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:6px;list-style:none;margin:0;padding:0}
 .chips li{background:var(--tile);border-radius:10px;padding:12px 12px 26px;font-size:15px;line-height:1.3}
 </style>
 <main id="sections" class="wrap"></main>
@@ -331,7 +338,7 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
 .small{color:var(--mute);font-size:15px;margin:20px 0 0}
 </style>
 <footer class="wrap foot">
-  <h2>Contact</h2>
+  <h2>Enquiries <span class="sub">Contact</span></h2>
   <div class="links ind" id="links"></div>
   <hr class="sep">
   <div class="type">
@@ -339,7 +346,6 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
     <div class="seg" id="fonts" role="group" aria-label="Typeface">
       <button type="button" data-f="sf">San Francisco</button>
       <button type="button" data-f="helvetica">Helvetica</button>
-      <button type="button" data-f="arial">Arial</button>
       <button type="button" data-f="mono">Mono</button>
     </div>
   </div>
@@ -409,7 +415,8 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
     const extra = r.private ? `<span class="priv">Private, available on request: <a href="${mail}">${esc(SITE.email)}</a></span>` : '';
     const acts = r.links ? `<span class="acts">${r.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</span>` : '';
     const inner = `<span class="n">${esc(r.name)}</span>${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}${extra}${acts}<span class="y">${esc(r.year)}</span>`;
-    if (r.more) return `<li><details><summary class="row">${inner}</summary><div class="body">${r.more.map(p => `<p>${esc(p)}</p>`).join('')}</div></details></li>`;
+    const vid = r.video ? `<figure class="demo"><video src="${esc(r.video.src)}" poster="${esc(r.video.poster || '')}" muted loop playsinline controls preload="none"></video>${r.video.caption ? `<figcaption>${esc(r.video.caption)}</figcaption>` : ''}</figure>` : '';
+    if (r.more) return `<li><details${r.video ? ' class="has-video"' : ''}><summary class="row">${inner}</summary><div class="body">${vid}${r.more.map(p => `<p>${esc(p)}</p>`).join('')}</div></details></li>`;
     if (r.url) return `<li><a class="row" href="${esc(r.url)}">${inner}</a></li>`;
     return `<li><div class="row">${inner}</div></li>`;
   };
@@ -428,30 +435,27 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
     const id = s.id ? ` id="${esc(s.id)}"` : '';
     const ctl = controls ? `<div class="ctl">${controls}</div>` : '';
     if (s.fold) return `<details class="sec fold"${id}><summary><h2>${esc(s.title)}</h2>${s.hint ? `<span class="hint">${esc(s.hint)}</span>` : ''}</summary>${ctl}<div class="ind">${inner}</div></details>`;
-    return `<section class="sec"${id}><h2>${esc(s.title)}</h2>${ctl}<div class="ind">${inner}</div></section>`;
+    return `<section class="sec"${id}><h2>${esc(s.title)}${s.sub ? ` <span class="sub">${esc(s.sub)}</span>` : ''}</h2>${ctl}<div class="ind">${inner}</div></section>`;
   };
 
   let PORTFOLIO = [];
   const chips = items => `<ul class="chips">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
   const pieceTile = p => { const i = PORTFOLIO.push(p) - 1; return `<li><button type="button" class="piece" data-i="${i}" aria-label="View ${esc(p.name)}"><img src="${esc(p.img)}" alt="" loading="lazy"></button><span>${esc(p.name)}</span></li>`; };
-  const visualHTML = v => {
-    const f = v.feature;
-    let tiles = `<li><a class="cover" href="${esc(f.url)}"><span class="cimg"><img src="${esc(f.img)}" alt="" loading="lazy"></span><span class="cn">${esc(f.name)} →</span><span class="cs">${esc(f.note)}</span></a></li>`;
-    let grids = '';
-    for (const fo of v.folders) {
-      const id = `fold${uid++}`;
-      tiles += `<li><button type="button" class="cover folder" aria-expanded="false" aria-controls="${id}"><span class="cimg"><img src="${esc(fo.cover)}" alt="" loading="lazy"></span><span class="cn">${esc(fo.label)} <span class="count">${fo.items.length}</span></span><span class="cs">${esc(fo.note)}</span></button></li>`;
-      grids += `<div class="full" id="${id}" hidden><ul class="folio">${fo.items.map(pieceTile).join('')}</ul></div>`;
-    }
-    return `<ul class="covers">${tiles}</ul>${grids}`;
-  };
+  const visualHTML = v => `<ul class="covers">${v.map(t => {
+    const text = `<span class="cn">${esc(t.name)}${t.url ? ' →' : ''}</span><span class="cs">${esc(t.note)}</span>`;
+    if (t.request) return `<li><a class="cover" href="${mail}?subject=${encodeURIComponent('Graphics work')}"><span class="cimg ask"><span>Available<br>on request</span></span>${text}</a></li>`;
+    const img = `<span class="cimg"><img src="${esc(t.img)}" alt="" loading="lazy"></span>`;
+    if (t.url) return `<li><a class="cover" href="${esc(t.url)}">${img}${text}</a></li>`;
+    const i = PORTFOLIO.push({ name: t.name, note: t.full || t.note, img: t.img }) - 1;
+    return `<li><button type="button" class="cover piece" data-i="${i}" aria-label="View ${esc(t.name)}">${img}${text}</button></li>`;
+  }).join('')}</ul>`;
   const sectionHTML = s => {
     let inner = '', controls = '';
     if (s.groups) {
       const extra = [];
       const t = tabs(s.groups, g => {
-        let h = g.visual ? visualHTML(g.visual) : g.rows ? list(g.rows) : chips(g.items);
-        if (g.inventory) h += `<h3 class="inv-h sub">Inventory <span class="hint">What I carry, and one thing I’m saving for</span></h3>` + inventoryHTML();
+        let h = g.visual ? visualHTML(g.visual) : g.rows ? list(g.rows) : g.items ? chips(g.items) : '';
+        if (g.inventory) h = inventoryHTML();
         if (g.full) { const id = `full${uid++}`; extra.push({ label: g.fullLabel || 'more', id }); h += `<div class="full" id="${id}" hidden>${list(g.full)}</div>`; }
         else extra.push(null);
         return h;
@@ -470,6 +474,11 @@ dialog.lb button{font:inherit;font-size:14px;background:var(--tint);color:var(--
   };
   $('sections').innerHTML = SITE.sections.map(sectionHTML).join('');
 
+  $('sections').addEventListener('toggle', e => {
+    const v = e.target.matches && e.target.matches('details.has-video') && e.target.querySelector('video');
+    if (!v) return;
+    if (e.target.open) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  }, true);
   $('sections').addEventListener('click', e => {
     const tab = e.target.closest('[role=tab]');
     if (tab) {

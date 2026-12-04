@@ -4,27 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethan T.</title>
-<meta name="description" content="Ethan T. — analyst in London. Work, projects, writing and the things I carry.">
+<meta name="description" content="Ethan T. — generalist and analyst in London. Work, projects, writing and the things I carry.">
 <script>
-/* Apply a saved theme before the page paints, so there's no flash. */
-try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+/* Apply saved theme and typeface before the page paints, so there's no flash. */
+try {
+  const r = document.documentElement, t = localStorage.getItem('theme'), f = localStorage.getItem('font');
+  if (t) r.dataset.theme = t;
+  if (f) r.dataset.font = f;
+} catch (e) {}
 </script>
 <style>
 /* VOICE  quiet, personal, a little nerdy
-   IDEA   a printed contents page plus an inventory sheet: what I've done, what I own, what I want
-   PICTURE the inventory grid, each object sketched on its own grey tile
+   IDEA   a printed contents page plus a pixel-art inventory: what I've done, what I own, what I want
+   PICTURE the inventory grid, each object drawn as an 8-bit sprite on its own grey tile
    COLOUR white or near-black ground, ink, one grey; the lit bulb is the only warm colour
-   TYPE   Helvetica throughout, greys instead of many sizes
+   TYPE   Helvetica by default, switchable to Arial, San Francisco or monospace
    LAYOUT one 620px reading column; inventory widens to 1100px; stacks under 600px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f3f3f3,#232323);--bulb:light-dark(#f5cf4a,transparent)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f2f2f2,#1f1f1f);--sel:light-dark(#ffffff,#3a3a3a);--bulb:light-dark(#f5cf4a,transparent);--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+:root[data-font=arial]{--font:Arial,"Helvetica Neue",sans-serif}
+:root[data-font=sf]{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+:root[data-font=mono]{--font:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+:root[data-font=mono] body{font-size:15px}
 a{color:inherit}
 .wrap{max-width:620px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .ind{padding-left:clamp(0px,6vw,40px)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--tile);border-radius:11px}
+.seg button{font:inherit;font-size:14px;color:var(--mute);background:none;border:0;border-radius:8px;padding:7px 15px;min-height:38px;cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--sel);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12),0 0 0 .5px rgb(0 0 0/.06)}
+.seg button:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -35,9 +48,10 @@ a{color:inherit}
            - url      optional: makes the row a link
            - more     optional: list of paragraphs, shown in a drop-down
            - private  true: shows "Private, available on request" with your email
-   Sections can have rows, or groups (each with a title and rows).
-   Inventory: sketch is 'ultralight', 'pack', 'laptop' or 'screen'.
-           Add img: 'images/thing.jpg' to use a photo instead (square, light grey background).
+   Work:   rows show by default; full rows appear behind the "Full CV" button.
+   Projects and Interests: each group becomes a tab.
+   Inventory: sprite is 'dragonfly', 'nile', 'mac', 'gaming' or 'framework'.
+           Add img: 'images/thing.png' to use your own picture instead.
    Anything in this file is public once it's on GitHub, even if the page doesn't show it.
    ============================================================ */
 const SITE = {
@@ -45,57 +59,75 @@ const SITE = {
   place: 'London',
   intro: [
     'I’m an analyst in tech M&A advisory in London, working on what happens to a company’s systems when it’s bought, sold or split.',
-    'I was in the founding cohort at the London Interdisciplinary School and worked part-time all the way through. Outside work I design logos, edit video, make music, build small tools, and modify gear while trying to own less.',
+    'I’m a generalist. I was in the founding cohort at the London Interdisciplinary School, and I’ve worked across finance, data, strategy and hospitality, with design, code and making alongside. I like the problems that sit between disciplines.',
+    'Outside work I design logos, edit video, make music, build small tools, and modify gear while trying to own less.',
   ],
   email: 'etpalan@gmail.com',
   links: [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/labws82/' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/e-jt/' },
     // { label: 'GitHub', url: 'https://github.com/e-jt' },
+    // { label: 'Figma',  url: 'https://www.figma.com/@your-handle' },
   ],
-  sections: [
-    { title: 'Work', rows: [
+  work: {
+    rows: [
       { name: 'KPMG', note: 'Analyst, Tech in M&A', year: '2024' },
       { name: 'Fidelity International', note: 'Data analyst intern', year: '2023' },
       { name: 'ScreenPilot', note: 'Strategy intern', year: '2022' },
-      { name: 'Part-time work', note: 'Alongside study, all three years of university', year: '2021' },
+    ],
+    full: [
+      { name: 'Starbucks', note: 'Part-time', year: '' },
+      { name: 'Costa Coffee, Malta', note: 'While living abroad', year: '' },
+      { name: 'Yo! Sushi', note: 'The year before LIS', year: '' },
+      { name: 'QA', note: 'Digital skills bootcamp, coding', year: '' },
+    ],
+  },
+  projects: [
+    { title: 'Digital', rows: [
+      { name: 'Colonist.io assistant', note: 'Firefox extension that tracks and coaches online Catan', year: '2026' },
+      { name: 'Logo design', note: 'Logos and identities', year: 'Now' },
+      { name: 'Perk hackathon', note: 'UX hackathon with Perk (formerly TravelPerk), during Re:Coded', year: '2024' },
+      { name: 'Blender project', note: '3D modelling and rendering', year: '' },
     ]},
-    { title: 'Projects', groups: [
-      { title: 'Physical', rows: [
-        { name: 'Nile hybrid', note: 'Rebuilding a leather Côte&Ciel Nile with the hood and pockets of a nylon one', year: '2026' },
+    { title: 'Physical', rows: [
+      { name: 'Nile hybrid', note: 'Merging two Côte&Ciel Niles into one', year: '2026', more: [
+        'Moving the leather shell of a Nile Alias onto a nylon Nile Obsidian, to keep the patina and gain the hidden hood and pockets.',
       ]},
-      { title: 'Digital', rows: [
-        { name: 'Colonist.io assistant', note: 'Firefox extension for online Catan: live tracking, placement scoring, a decision engine', year: '2026' },
-        { name: 'Logo design', note: 'Identity and logo work, ongoing', year: 'Now' },
-        { name: 'Blender project', note: '3D modelling and rendering', year: '' },
-      ]},
-    ]},
-    { title: 'Writing', rows: [
-      { name: 'Superconcepts analysis', note: 'Second-year essay, Mental Models and Superconcepts', year: '2023' },
-      { name: 'Dissertation', note: 'Mixed-methods study, Python and thematic analysis. First Class', year: '2024', private: true },
-      // { name: 'Podcast episode', note: 'Conversation recorded for my dissertation research', year: '2024', private: true },
-    ]},
-    { title: 'Education', rows: [
-      { name: 'ICAEW', note: 'CFAB', year: '2026' },
-      { name: 'London Interdisciplinary School', note: 'BASc Interdisciplinary Problems and Methods, founding cohort', year: '2024', more: [
-        'LIS opened in 2021 as the UK’s first purpose-built interdisciplinary university, and I was in its very first cohort.',
-        'The BASc is in the same family as UCL’s Arts and Sciences degree, but more radical: there are no majors. Each year is built around real problems, such as inequality and sustainability, with quantitative and qualitative methods taught alongside them.',
-        '2:1 overall with a First-Class final year and dissertation. LIS became part of emlyon business school in 2026.',
-      ]},
-      { name: 'Re:coded', note: 'UX design bootcamp', year: '' },
-      { name: 'Google, via Coursera', note: 'UX Design and Project Management certificates', year: '2023' },
     ]},
   ],
-  interests: ['Logo and identity design', 'Drawing', 'Video editing', 'Music', 'AI and small tools', 'Making and tinkering', 'Engineering', 'Ultralight and one-bag', 'Languages', 'Logic and philosophy', 'Fitness', 'Games', 'Entrepreneurship'],
+  writing: [
+    { name: 'Superconcepts analysis', note: 'Second-year essay, Mental Models and Superconcepts', year: '2023' },
+    { name: 'Dissertation', note: 'Mixed-methods study, Python and thematic analysis. First Class', year: '2024', private: true },
+    // { name: 'Podcast episode', note: 'Conversation recorded for my dissertation research', year: '2024', private: true },
+  ],
+  education: [
+    { name: 'ICAEW', note: 'CFAB', year: '2026' },
+    { name: 'Re:Coded', note: 'UX/UI design bootcamp', year: '2024', more: [
+      'Four months of UX/UI design: user research, wireframing, prototyping and design systems in Figma, ending in a six-week high-fidelity prototype project.',
+      'Included a hackathon with Perk, formerly TravelPerk.',
+    ]},
+    { name: 'London Interdisciplinary School', note: 'BASc Interdisciplinary Problems and Methods, founding cohort', year: '2024', more: [
+      'LIS opened in 2021 as the UK’s first purpose-built interdisciplinary university, and I was in its very first cohort.',
+      'The BASc is in the same family as UCL’s Arts and Sciences degree, but more radical: there are no majors. Each year is built around real problems, such as inequality and sustainability, with quantitative and qualitative methods taught alongside them.',
+      '2:1 overall with a First-Class final year and dissertation. LIS became part of emlyon business school in 2026.',
+    ]},
+    { name: 'Google, via Coursera', note: 'UX Design and Project Management certificates', year: '2023' },
+  ],
+  interests: [
+    { title: 'Create', items: ['Logo and identity design', 'Drawing', 'Video editing', 'Music'] },
+    { title: 'Build', items: ['AI and small tools', 'Making and tinkering', 'Engineering', 'Entrepreneurship'] },
+    { title: 'Think', items: ['Logic and philosophy', 'Languages'] },
+    { title: 'Live', items: ['Fitness', 'Ultralight and one-bag', 'Games'] },
+  ],
   inventory: [
     { title: 'Carry', items: [
-      { name: 'ULA, Dragonfly', note: 'Main pack', sketch: 'ultralight', tone: 'grey' },
-      { name: 'Côte&Ciel, Nile Alias', sketch: 'pack', tone: 'leather' },
-      { name: 'Côte&Ciel, Nile Obsidian', sketch: 'pack', tone: 'black' },
-      { name: 'Mac', sketch: 'laptop', tone: 'silver' },
-      { name: 'Windows laptop', note: 'For games', sketch: 'screen', tone: 'black' },
+      { name: 'ULA, Dragonfly', note: 'Main pack', sprite: 'dragonfly', tone: 'grey' },
+      { name: 'Côte&Ciel, Nile Alias', sprite: 'nile', tone: 'leather' },
+      { name: 'Côte&Ciel, Nile Obsidian', sprite: 'nile', tone: 'black' },
+      { name: 'Mac', sprite: 'mac', tone: 'silver' },
+      { name: 'Windows laptop', note: 'For games', sprite: 'gaming', tone: 'black' },
     ]},
     { title: 'Wishlist', want: true, items: [
-      { name: 'Framework, Laptop 16', note: 'Maxed out, bought outright', sketch: 'laptop', tone: 'black' },
+      { name: 'Framework, Laptop 16', note: 'Maxed out, bought outright', sprite: 'framework', tone: 'silver' },
     ]},
   ],
   updated: 'December 2026',
@@ -106,13 +138,12 @@ const SITE = {
 
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:clamp(40px,9vw,110px);padding-bottom:24px}
-.name{font-size:17px;font-weight:500;margin:0}
+.name{font-size:inherit;font-weight:500;margin:0}
 .meta{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:15px;white-space:nowrap}
 .bulb{display:grid;place-items:center;width:44px;height:44px;margin:-10px -12px -10px 0;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer}
 .bulb svg{width:20px;height:20px;overflow:visible}
 .bulb .glass{fill:var(--bulb);transition:fill .25s}
 .bulb:hover .glass{fill:light-dark(#ffe28a,#3a3420)}
-.bulb:focus-visible{outline:1px solid var(--ink);outline-offset:-4px}
 .intro p{margin:0 0 14px}
 .links a,.priv a{color:var(--mute);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px}
 .links a:hover,.priv a:hover{color:var(--ink);text-decoration-color:var(--ink)}
@@ -129,55 +160,69 @@ const SITE = {
 <section class="wrap ind intro" id="intro"></section>
 
 <style>
-.sec{padding-top:44px}
-.sec>h2,.inv h2{font-size:17px;font-weight:400;margin:0 0 12px}
-.sec h3,.inv h3{font-size:15px;font-weight:400;color:var(--mute);margin:14px 0 2px}
+.sec{padding-top:48px}
+.sec>h2,.inv h2,.foot h2{font-size:inherit;font-weight:400;margin:0 0 12px}
 .rows{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 24px;padding:9px 0;text-decoration:none}
-a.row:hover .n,a.row:focus-visible .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.note{color:var(--mute);font-size:15px;grid-column:1}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:9px 0;text-decoration:none}
+a.row:hover .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.note,.priv{color:var(--mute);font-size:15px;grid-column:1}
 .y{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;grid-column:2;grid-row:1}
 details>summary{list-style:none;cursor:pointer}
 details>summary::-webkit-details-marker{display:none}
 details .n::after{content:"+";display:inline-block;margin-left:8px;color:var(--mute);transition:transform .2s}
 details[open] .n::after{transform:rotate(45deg)}
-summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
-.body{color:var(--mute);font-size:15px;padding:2px 0 10px;border-left:1px solid var(--line);padding-left:14px;margin:2px 0 6px}
+.body{color:var(--mute);font-size:15px;border-left:1px solid var(--line);padding:2px 0 2px 14px;margin:2px 0 10px}
 .body p{margin:0 0 8px}
-.priv{font-size:15px;color:var(--mute);grid-column:1}
-.tags{list-style:none;margin:0;padding:0 0 0 clamp(0px,6vw,40px);display:flex;flex-wrap:wrap;gap:8px}
-.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.tabs{margin:2px 0 10px}
+.panel[hidden]{display:none}
+.more-btn{margin-top:10px}
+.full{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
+.full[hidden]{display:none}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--tile);border-radius:10px;padding:14px 14px 30px;font-size:15px;line-height:1.3}
 </style>
 <main id="sections" class="wrap"></main>
 
 <style>
 .inv{padding-top:64px}
 .inv .head{max-width:620px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
-.inv .head p{color:var(--mute);font-size:15px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:6px;max-width:1100px;margin:0 auto 26px;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.inv .head p{color:var(--mute);font-size:15px;margin:0 0 16px}
+.inv h3{font-size:15px;font-weight:400;color:var(--mute);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:6px;max-width:1100px;margin:0 auto 28px;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .tile{margin:0}
-.pic{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;overflow:hidden}
-.pic svg,.pic img{width:78%;height:78%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.tile:hover .pic svg,.tile:hover .pic img{transform:translateY(-4px)}
+.pic{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.pic svg,.pic img{width:62%;height:62%;object-fit:contain;image-rendering:pixelated;transition:transform .35s steps(3)}
+.tile:hover .pic svg,.tile:hover .pic img{transform:translateY(-6px)}
 .want .pic{background:transparent;outline:1px dashed var(--mute);outline-offset:-1px}
-.want .pic svg,.want .pic img{opacity:.55}
+.want .pic svg,.want .pic img{opacity:.5}
 .tile figcaption{font-size:14px;padding:9px 0 14px}
 .tile figcaption span{display:block;color:var(--mute)}
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="inv" aria-labelledby="inv-h">
-  <div class="head"><h2 id="inv-h">Inventory</h2><p class="ind">Things I carry and use, and a few I’m saving for. Sketches until I take photos.</p></div>
+  <div class="head"><h2 id="inv-h">Inventory</h2><p class="ind">Things I carry and use, and a few I’m saving for.</p></div>
   <div id="inventory"></div>
 </section>
 
 <style>
-.foot{padding-top:56px;padding-bottom:max(56px,env(safe-area-inset-bottom,0px))}
+.foot{padding-top:48px;padding-bottom:max(56px,env(safe-area-inset-bottom,0px))}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px}
-.small{color:var(--mute);font-size:15px;margin:28px 0 0}
+.type{margin-top:40px}
+.type p{color:var(--mute);font-size:15px;margin:0 0 8px}
+.small{color:var(--mute);font-size:15px;margin:32px 0 0}
 </style>
 <footer class="wrap foot">
-  <h2 style="font-size:17px;font-weight:400;margin:0 0 14px">Contact</h2>
+  <h2>Contact</h2>
   <div class="links ind" id="links"></div>
+  <div class="type ind">
+    <p>Typeface</p>
+    <div class="seg" id="fonts" role="group" aria-label="Typeface">
+      <button type="button" data-f="helvetica">Helvetica</button>
+      <button type="button" data-f="arial">Arial</button>
+      <button type="button" data-f="sf">San Francisco</button>
+      <button type="button" data-f="mono">Mono</button>
+    </div>
+  </div>
   <p class="small ind" id="updated"></p>
 </footer>
 
@@ -186,13 +231,15 @@ summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $ = id => document.getElementById(id);
   const mail = `mailto:${esc(SITE.email)}`;
+  const root = document.documentElement;
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
   /* ---------- intro ---------- */
   document.title = SITE.name;
   $('name').textContent = SITE.name;
   $('intro').innerHTML = SITE.intro.map(p => `<p>${esc(p)}</p>`).join('');
 
-  /* ---------- rows and sections ---------- */
+  /* ---------- rows ---------- */
   const row = r => {
     const extra = r.private ? `<span class="priv">Private, available on request: <a href="${mail}">${esc(SITE.email)}</a></span>` : '';
     const inner = `<span class="n">${esc(r.name)}</span>${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}${extra}<span class="y">${esc(r.year)}</span>`;
@@ -201,62 +248,83 @@ summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
     return `<li><div class="row">${inner}</div></li>`;
   };
   const list = rows => `<ul class="rows">${rows.map(row).join('')}</ul>`;
-  const section = s => `<section class="sec"><h2>${esc(s.title)}</h2><div class="ind">${
-    s.groups ? s.groups.map(g => `<h3>${esc(g.title)}</h3>${list(g.rows)}`).join('') : list(s.rows)
-  }</div></section>`;
-  $('sections').innerHTML = SITE.sections.map(section).join('') +
-    `<section class="sec"><h2>Interests</h2><ul class="tags ind">${SITE.interests.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
+  let uid = 0;
+  const tabs = (groups, body) => {
+    const id = `t${uid++}`;
+    return `<div class="seg tabs" role="tablist">${groups.map((g, i) =>
+      `<button type="button" role="tab" id="${id}-b${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}">${esc(g.title)}</button>`).join('')}</div>` +
+      groups.map((g, i) => `<div class="panel" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-b${i}"${i ? ' hidden' : ''}>${body(g)}</div>`).join('');
+  };
+  const section = (title, inner) => `<section class="sec"><h2>${esc(title)}</h2><div class="ind">${inner}</div></section>`;
 
-  /* ---------- inventory sketches ---------- */
+  $('sections').innerHTML = [
+    section('Work', list(SITE.work.rows) +
+      `<div class="full" id="full" hidden>${list(SITE.work.full)}</div>
+       <div class="seg more-btn"><button type="button" id="fullBtn" aria-pressed="false" aria-controls="full">Show full CV</button></div>`),
+    section('Projects', tabs(SITE.projects, g => list(g.rows))),
+    section('Writing', list(SITE.writing)),
+    section('Education', list(SITE.education)),
+    section('Interests', tabs(SITE.interests, g => `<ul class="chips">${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`)),
+  ].join('');
+
+  $('sections').addEventListener('click', e => {
+    const tab = e.target.closest('[role=tab]');
+    if (!tab) return;
+    const bar = tab.parentElement;
+    for (const b of bar.children) {
+      const on = b === tab;
+      b.setAttribute('aria-selected', on);
+      $(b.getAttribute('aria-controls')).hidden = !on;
+    }
+  });
+  $('fullBtn').addEventListener('click', () => {
+    const open = $('full').hidden;
+    $('full').hidden = !open;
+    $('fullBtn').setAttribute('aria-pressed', open);
+    $('fullBtn').textContent = open ? 'Hide full CV' : 'Show full CV';
+  });
+
+  /* ---------- inventory: 8-bit sprites on a 24 x 24 grid ---------- */
   const TONES = {
-    black:   ['#1c1c1c', '#0a0a0a', '#3c3c3c'],
-    grey:    ['#5d6066', '#43464b', '#83878d'],
-    leather: ['#7a5236', '#5a3a25', '#9a6c4a'],
-    silver:  ['#c9cbce', '#a9abaf', '#e2e3e5'],
+    black:   { a: '#2b2b2b', b: '#1a1a1a', c: '#4a4a4a', k: '#070707' },
+    grey:    { a: '#6a6e74', b: '#4c5055', c: '#8d9197', k: '#222426' },
+    leather: { a: '#8a5a3a', b: '#673f27', c: '#ad7650', k: '#331d10' },
+    silver:  { a: '#cfd1d4', b: '#a8abaf', c: '#eeeff1', k: '#6d7075' },
   };
-  const SKETCH = {
-    ultralight: ([a, b, c]) => `
-      <ellipse cx="100" cy="180" rx="40" ry="5" fill="currentColor" opacity=".12"/>
-      <path d="M66 46 h68 l6 124 a8 8 0 0 1 -8 8 h-64 a8 8 0 0 1 -8 -8 z" fill="${a}"/>
-      <path d="M118 46 h16 l6 124 a8 8 0 0 1 -8 8 h-10 z" fill="${b}"/>
-      <rect x="62" y="22" width="76" height="28" rx="5" fill="${b}"/>
-      <path d="M66 31 h68 M66 40 h68" stroke="${c}" stroke-width="1.5"/>
-      <path d="M58 30 h8 M134 30 h8" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
-      <path d="M74 92 h52 l4 70 h-60 z" fill="${b}" opacity=".55"/>
-      <path d="M74 92 l56 70 M86 92 l44 55 M98 92 l32 40 M110 92 l20 25 M74 107 l44 55 M74 122 l32 40 M74 137 l20 25 M126 92 l-56 70 M114 92 l-44 55 M102 92 l-32 40 M90 92 l-20 25 M128 112 l-40 50 M129 128 l-28 34" stroke="${c}" stroke-width=".8" opacity=".7"/>
-      <path d="M72 92 h56" stroke="${c}" stroke-width="2.5"/>
-      <path d="M80 70 l40 14 M120 70 l-40 14" stroke="${c}" stroke-width="1.2"/>`,
-    pack: ([a, b, c]) => `
-      <ellipse cx="100" cy="176" rx="44" ry="5" fill="currentColor" opacity=".12"/>
-      <path d="M88 38 q12 -20 24 0" fill="none" stroke="${b}" stroke-width="5" stroke-linecap="round"/>
-      <rect x="58" y="36" width="84" height="138" rx="20" fill="${a}"/>
-      <path d="M118 36 h4 a20 20 0 0 1 20 20 v98 a20 20 0 0 1 -20 20 h-4 z" fill="${b}"/>
-      <path d="M62 60 a18 18 0 0 1 12 -20" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
-      <path d="M64 108 C90 100 112 86 138 62" fill="none" stroke="${b}" stroke-width="2.5"/>
-      <path d="M64 108 C90 100 112 86 138 62" fill="none" stroke="${c}" stroke-width="1" transform="translate(0 2)" opacity=".6"/>`,
-    laptop: ([a, b, c]) => `
-      <ellipse cx="100" cy="156" rx="78" ry="5" fill="currentColor" opacity=".12"/>
-      <rect x="40" y="50" width="120" height="86" rx="7" fill="${b}"/>
-      <rect x="46" y="56" width="108" height="72" rx="3" fill="#0f0f10"/>
-      <path d="M46 56 h108 l-108 60 z" fill="#ffffff" opacity=".05"/>
-      <path d="M24 138 h152 l-8 12 h-136 z" fill="${a}"/>
-      <path d="M24 138 h152" stroke="${c}" stroke-width="2"/>
-      <rect x="88" y="138" width="24" height="3" rx="1.5" fill="${b}"/>`,
-    screen: ([a, b, c]) => `
-      <ellipse cx="100" cy="156" rx="80" ry="5" fill="currentColor" opacity=".12"/>
-      <rect x="36" y="46" width="128" height="90" rx="6" fill="${a}"/>
-      <rect x="42" y="52" width="116" height="74" rx="2" fill="#0b0b0b"/>
-      <path d="M54 112 l18 -16 12 10 20 -24 16 14 14 -10" fill="none" stroke="#8c8c8c" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="132" cy="70" r="5" fill="#8c8c8c"/>
-      <path d="M22 138 h156 l-10 12 h-136 z" fill="${b}"/>
-      <path d="M22 138 h156" stroke="${c}" stroke-width="2"/>`,
+  const FIXED = { s: '#111214', g: '#9a9a9a', r: '#e5484d' };
+  const laptopBase = [[3,19,18,1,'o'],[2,16,20,2,'a'],[2,16,20,1,'c'],[3,18,18,1,'b'],[10,16,4,1,'b']];
+  const SPRITES = {
+    dragonfly: () => {
+      const p = [[5,22,14,1,'o'],[6,6,12,16,'k'],[7,7,10,14,'a'],[14,7,3,14,'b'],[7,7,1,13,'c'],
+        [6,2,12,5,'k'],[7,3,10,3,'b'],[7,3,10,1,'c'],[7,5,10,1,'k'],
+        [3,3,3,1,'g'],[18,3,3,1,'g'],[5,4,1,8,'g'],[18,4,1,8,'g'],[11,8,2,2,'g'],[8,11,8,1,'c']];
+      for (let y = 12; y < 20; y++) for (let x = 8; x < 16; x++) p.push([x, y, 1, 1, (x + y) % 2 ? 'k' : 'b']);
+      return p;
+    },
+    nile: () => {
+      const p = [[5,22,14,1,'o'],[10,1,4,1,'k'],[9,2,1,3,'k'],[14,2,1,3,'k'],
+        [8,4,8,1,'k'],[7,5,10,1,'k'],[6,6,12,15,'k'],[7,21,10,1,'k'],
+        [8,5,8,1,'a'],[7,6,10,15,'a'],[14,6,3,15,'b'],[13,5,3,1,'b'],[7,7,1,11,'c'],[8,6,2,1,'c'],[8,20,8,1,'b']];
+      for (let i = 0; i < 10; i++) p.push([7 + i, 15 - Math.floor(i * 0.6), 1, 1, 'k']);
+      return p;
+    },
+    mac: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[6,6,3,1,'g'],[6,7,1,1,'g'],...laptopBase],
+    gaming: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[7,12,2,2,'g'],[9,10,2,4,'g'],[11,11,2,3,'g'],[13,12,4,2,'g'],[15,6,2,2,'g'],
+      ...laptopBase,[6,17,12,1,'r']],
+    framework: () => [[4,4,16,12,'a'],[5,5,14,10,'s'],[11,9,2,2,'g'],[10,10,1,1,'g'],[13,10,1,1,'g'],
+      ...laptopBase,[3,17,2,1,'k'],[6,17,2,1,'k'],[16,17,2,1,'k'],[19,17,2,1,'k']],
   };
-  const pic = it => {
+  const sprite = it => {
     if (it.img) return `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">`;
-    const draw = SKETCH[it.sketch];
-    return draw ? `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(it.name)}">${draw(TONES[it.tone] || TONES.black)}</svg>` : '';
+    const make = SPRITES[it.sprite];
+    if (!make) return '';
+    const t = TONES[it.tone] || TONES.black;
+    const rects = make().map(([x, y, w, h, k]) => k === 'o'
+      ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="currentColor" opacity=".15"/>`
+      : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${t[k] || FIXED[k]}"/>`).join('');
+    return `<svg viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="${esc(it.name)}">${rects}</svg>`;
   };
-  const tile = it => `<figure class="tile"><div class="pic">${pic(it)}</div><figcaption>${esc(it.name)}${it.note ? `<span>${esc(it.note)}</span>` : ''}</figcaption></figure>`;
+  const tile = it => `<figure class="tile"><div class="pic">${sprite(it)}</div><figcaption>${esc(it.name)}${it.note ? `<span>${esc(it.note)}</span>` : ''}</figcaption></figure>`;
   $('inventory').innerHTML = SITE.inventory.map(g => `
     <div class="head"><h3 class="ind">${esc(g.title)}</h3></div>
     <div class="grid${g.want ? ' want' : ''}">${g.items.map(tile).join('')}</div>`).join('');
@@ -266,6 +334,20 @@ summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
     .concat(SITE.links.filter(l => l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`)).join('');
   $('updated').textContent = `Updated ${SITE.updated}`;
 
+  /* ---------- typeface switcher ---------- */
+  const markFont = () => {
+    const f = root.dataset.font || 'helvetica';
+    for (const b of $('fonts').children) b.setAttribute('aria-pressed', b.dataset.f === f);
+  };
+  $('fonts').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.f === 'helvetica') delete root.dataset.font; else root.dataset.font = b.dataset.f;
+    store('font', b.dataset.f);
+    markFont();
+  });
+  markFont();
+
   /* ---------- London clock ---------- */
   const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
   const tick = () => { $('clock').textContent = `${SITE.place}, ${fmt.format(new Date())}`; };
@@ -273,7 +355,6 @@ summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
   setInterval(tick, 20000);
 
   /* ---------- lightbulb: light / dark ---------- */
-  const root = document.documentElement;
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const current = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
   const label = () => {
@@ -284,7 +365,7 @@ summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
   $('theme').addEventListener('click', () => {
     const next = current() === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    store('theme', next);
     label();
   });
   mq.addEventListener?.('change', label);

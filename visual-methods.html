@@ -40,6 +40,18 @@ figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 @media (max-width:520px){.row3{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{margin-inline:0}}
 @media (prefers-reduced-motion:reduce){video{display:none}.still{display:block!important}}
 .still{display:none}
+.viewer{position:relative;aspect-ratio:1;background:#000;border-radius:6px;overflow:hidden;touch-action:none}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vstart{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#9a9a9a;font-size:14px;text-align:center;padding:16px;background:center/cover no-repeat url(vm/final-render.jpg);}
+.vstart::before{content:"";position:absolute;inset:0;background:rgb(0 0 0/.55)}
+.vstart>*{position:relative}
+.vstart span{color:#ddd}
+.btn{font:inherit;color:var(--ink);border:0;cursor:pointer}
+.btn.big{font-size:16px;padding:12px 20px;background:#fff;color:#111}
+.vbar{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.vbar .btn{background:rgb(255 255 255/.9);color:#111;font-size:13px;padding:8px 13px}
+.vbar[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -95,6 +107,24 @@ figcaption{color:var(--mute);font-size:14px;margin-top:8px}
   <figcaption>Still render of the final model.</figcaption>
 </figure>
 
+
+<h2>Explore the model</h2>
+<p>This is the actual model from Blender, without its textures. Drag to orbit, scroll or pinch to zoom, and right-drag or two-finger drag to pan.</p>
+<figure class="hero">
+  <div class="viewer" id="viewer">
+    <canvas id="cv" aria-label="Interactive 3D model of the collage"></canvas>
+    <div class="vstart" id="vstart">
+      <button type="button" class="btn big" id="vload">Load the 3D model</button>
+      <span id="vnote">About 5 MB, 820,000 triangles</span>
+    </div>
+    <div class="vbar" id="vbar" hidden>
+      <button type="button" class="btn" id="vspin" aria-pressed="true">Pause spin</button>
+      <button type="button" class="btn" id="vreset">Reset view</button>
+    </div>
+  </div>
+  <figcaption>Scanned rooms in clay white; the modelled stairs, railings and doors in colour.</figcaption>
+</figure>
+
 <h2>Reading from the module</h2>
 <ul class="reads">
   <li><b>Antoni Muntadas, <i>For a Project Methodology</i></b><span>The framework I used: project, method, questions, typology, research, form.</span></li>
@@ -112,5 +142,102 @@ figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 
 <p><a class="btn" href="./#projects">Back to projects</a></p>
 </main>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const PAL = ['#b04a3c', '#3f6683', '#d6c39c', '#4f7f7a', '#8c5a44', '#6f7f99', '#c9a05a'];
+  const CLAY = '#e9e3d8';
+  let started = false;
+
+  async function fetchModel(note) {
+    const PARTS = ['vm/model-1.bin', 'vm/model-2.bin'], TOTAL = 5329906;
+    const parts = []; let got = 0;
+    for (const url of PARTS) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        note.textContent = `Loading… ${(got / 1e6).toFixed(1)} of ${(TOTAL / 1e6).toFixed(1)} MB`;
+      }
+    }
+    let blob = new Blob(parts);
+    const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+    if (head[0] === 0x1f && head[1] === 0x8b) {
+      note.textContent = 'Unpacking…';
+      blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+    }
+    return blob.arrayBuffer();
+  }
+
+  function build(buf) {
+    const dv = new DataView(buf);
+    const hl = dv.getUint32(0, true);
+    const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
+    let off = 4 + hl;
+    const q = new Uint16Array(buf, off, meta.nverts * 3);
+    off += q.byteLength; off += (4 - off % 4) % 4;
+    const idx = new Uint32Array(buf, off, meta.nidx);
+    const p = new Float32Array(q.length);
+    const s = meta.scale / 65535, m = meta.min;
+    for (let i = 0; i < q.length; i += 3) { p[i] = m[0] + q[i] * s; p[i + 1] = m[1] + q[i + 1] * s; p[i + 2] = m[2] + q[i + 2] * s; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    const mats = [];
+    meta.groups.forEach((gr, i) => {
+      const scan = gr.kind === 'scan' || gr.mtl.startsWith('textured');
+      mats.push(new THREE.MeshStandardMaterial({ color: scan ? CLAY : PAL[i % PAL.length], roughness: 0.9, metalness: 0, side: THREE.DoubleSide }));
+      g.addGroup(gr.start, gr.count, i);
+    });
+    g.computeVertexNormals();
+    return new THREE.Mesh(g, mats);
+  }
+
+  async function start() {
+    if (started) return; started = true;
+    const note = $('vnote'); $('vload').disabled = true; note.textContent = 'Loading the viewer…';
+    try {
+      await load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
+      await load('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
+      const mesh = build(await fetchModel(note));
+      const box = $('viewer'), cv = $('cv');
+      const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 1);
+      const scene = new THREE.Scene();
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a2a, 0.9));
+      const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(3, 5, 4); scene.add(sun);
+      const rim = new THREE.DirectionalLight(0xffffff, 0.3); rim.position.set(-4, 2, -3); scene.add(rim);
+      mesh.geometry.computeBoundingSphere();
+      const bs = mesh.geometry.boundingSphere;
+      mesh.position.sub(bs.center);
+      scene.add(mesh);
+      const cam = new THREE.PerspectiveCamera(35, 1, bs.radius / 100, bs.radius * 20);
+      const home = new THREE.Vector3(bs.radius * 2.1, bs.radius * 1.4, bs.radius * 2.1);
+      cam.position.copy(home);
+      const ctl = new THREE.OrbitControls(cam, cv);
+      ctl.enableDamping = true; ctl.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; ctl.autoRotateSpeed = 1.2;
+      $('vspin').setAttribute('aria-pressed', ctl.autoRotate); $('vspin').textContent = ctl.autoRotate ? 'Pause spin' : 'Spin';
+      const size = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+      const ro = new ResizeObserver(size); ro.observe(box); size();
+      $('vspin').onclick = () => { ctl.autoRotate = !ctl.autoRotate; $('vspin').setAttribute('aria-pressed', ctl.autoRotate); $('vspin').textContent = ctl.autoRotate ? 'Pause spin' : 'Spin'; };
+      $('vreset').onclick = () => { cam.position.copy(home); ctl.target.set(0, 0, 0); ctl.update(); };
+      $('vstart').hidden = true; $('vstart').style.display = 'none'; $('vbar').hidden = false;
+      const loop = () => { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+      loop();
+    } catch (err) {
+      started = false; $('vload').disabled = false;
+      note.textContent = 'Couldn’t load the model here. Try again, or open the page on a desktop browser.';
+      console.error(err);
+    }
+  }
+  $('vload').addEventListener('click', start);
+}
+</script>
 </body>
 </html>

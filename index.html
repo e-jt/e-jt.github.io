@@ -102,7 +102,7 @@ const SITE = {
         'Sourced clothing from overseas and second-hand tech, including charity-shop finds, and resold them on Vinted, eBay and Facebook Marketplace. I stopped when packing and posting got hard to fit around a full-time job.',
       ]},
     ]},
-    { title: 'Projects', groups: [
+    { title: 'Projects', id: 'projects', groups: [
       { title: 'Digital', rows: [
         { name: 'Colonist.io assistant', note: 'Firefox extension that tracks and coaches online Catan', year: '2026', more: [
           'Live game tracking, placement scoring and a decision engine, plus game recording for review.',
@@ -112,8 +112,10 @@ const SITE = {
         { name: 'ONS climate and population analysis', note: 'University project: Python, pandas, regression', year: '2022', more: [
           'Used Python and pandas to interrogate ONS climate-change and population statistics, with linear regression and visualisations, written up as quantitative reports.',
         ]},
-        { name: 'Logo design', note: 'Logos and identities, see the portfolio below', year: 'Now', url: '#portfolio' },
-        { name: 'Blender project', note: '3D modelling and rendering', year: '' },
+        { name: 'Logo design', note: 'Logos and identities, see the portfolio', year: 'Now', url: '#portfolio' },
+        { name: 'Memory is virtual', note: '3D collage of home, work and university: Polycam scans assembled in Blender. 85.5%, my highest module mark', year: '2022', links: [
+          { label: 'Case study', url: 'visual-methods.html' },
+        ]},
       ]},
       { title: 'Physical', rows: [
         { name: 'Nile hybrid', note: 'In progress: merging two Côte&Ciel Niles into one', year: '2026', more: [
@@ -128,7 +130,9 @@ const SITE = {
         { name: 'Manga library', note: 'KMReader, exploring a self-hosted Komga or Kavita server with synced progress', year: 'Setup' },
       ]},
     ]},
-    { title: 'Portfolio', id: 'portfolio', note: 'Logo and identity work.', portfolio: [
+    { title: 'Portfolio', id: 'portfolio', note: 'Logos, identity and visual work.', portfolio: [
+      { name: 'Memory is virtual', note: '3D collage of three scanned rooms, assembled in Blender, 2022', img: 'vm/final-render.jpg' },
+      { name: 'Broken face scan', note: 'A failed 3D scan that became the starting point for Memory is virtual, 2022', img: 'vm/face-scan.jpg' },
       // Upload images to an images/ folder on GitHub, then add a line per piece:
       // { name: 'Studio mark', note: 'Logo for a friend’s photography studio, 2025', img: 'images/studio-mark.png' },
     ]},

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory is virtual</title>
+<script>try{const r=document.documentElement,t=localStorage.getItem('theme'),f=localStorage.getItem('font');if(t)r.dataset.theme=t;if(f)r.dataset.font=f;}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f2f2f2,#1f1f1f);--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-font=arial]{--font:Arial,"Helvetica Neue",sans-serif}:root[data-font=sf]{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}:root[data-font=mono]{--font:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:root[data-font=mono] body{font-size:15px}
+main{max-width:620px;margin:0 auto;padding:clamp(40px,9vw,110px) max(20px,env(safe-area-inset-left,0px)) 72px}
+.back{color:var(--mute);font-size:15px;text-decoration:none}.back:hover{color:var(--ink)}
+h1{font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.01em;margin:28px 0 8px;text-wrap:balance}
+.meta{color:var(--mute);font-size:15px;margin:0 0 28px}
+h2{font-size:17px;font-weight:500;margin:44px 0 10px}
+p{margin:0 0 18px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--mute)}
+figure{margin:28px 0}
+figure img,figure video{display:block;width:100%;height:auto;border-radius:6px;background:var(--tile)}
+.hero{margin:0 calc(-1 * clamp(0px,8vw,120px)) 28px}
+.hero video{background:#000;aspect-ratio:1;object-fit:cover}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.row3 img,.row2 img{aspect-ratio:1;object-fit:cover}
+.row2 img.contain{object-fit:contain}
+.lede{font-size:19px;line-height:1.5}
+.reads{list-style:none;margin:0;padding:0}
+.reads li{padding:10px 0;border-top:1px solid var(--line)}
+.reads li:last-child{border-bottom:1px solid var(--line)}
+.reads b{font-weight:500;display:block}
+.reads span{color:var(--mute);font-size:15px}
+.steps{margin:0;padding-left:1.2em}
+.steps li{margin-bottom:6px}
+.btn{display:inline-block;font-size:14px;padding:9px 15px;border-radius:999px;background:var(--tile);text-decoration:none}
+@media (max-width:520px){.row3{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{margin-inline:0}}
+@media (prefers-reduced-motion:reduce){video{display:none}.still{display:block!important}}
+.still{display:none}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./#projects">← Ethan T.</a>
+<h1>Memory is virtual</h1>
+<p class="meta">A 3D collage of home, work and university. Visual and Creative Methods, second year at the London Interdisciplinary School, December 2022. 85.5%, my highest module mark.</p>
+
+<figure class="hero">
+  <video src="vm/relativity-flythrough.mp4" poster="vm/poster.jpg" autoplay muted loop playsinline controls aria-label="The finished 3D collage turning slowly"></video>
+  <img class="still" src="vm/final-render.jpg" alt="The finished 3D collage">
+  <figcaption>The finished piece: three 3D-scanned rooms stitched together with Escher-style staircases in Blender.</figcaption>
+</figure>
+
+<p class="lede">I’d kept a journal for two years when I noticed that I’d been acting as a reflective practitioner without knowing it. This project asks how to show the gap between that subjective, day-to-day experience and the objective spaces it happens in. The bridge, I realised, is memory, and memory is virtual: never a one-to-one copy, only ever almost what happened.</p>
+
+<h2>The brief I set myself</h2>
+<p><i>How can I represent the complex relationship between my subjective experience and the 3D, objective spaces I move through?</i></p>
+<p>The methods: visual journalling, 3D scanning, collage and, indirectly, archival practice. The process:</p>
+<ol class="steps">
+  <li>Read back through my journals for clues about where my time actually went.</li>
+  <li>3D-scan the spaces that mattered.</li>
+  <li>Search 2D and 3D archives for material and precedents.</li>
+  <li>Combine everything in Blender.</li>
+</ol>
+
+<h2>Research and method</h2>
+<p>I worked loosely to Antoni Muntadas’s <i>For a Project Methodology</i>, which starts with typology: what kind of project is this, and why? Mine was introspective, built from my journal, the experiences in it as memory, and how those relate to the outside world.</p>
+<p>I looked for existing 3D collages that combine several rooms in an abstract way and couldn’t find what I wanted, so I made one. Reading my journal entries, my days split into three places: home, work and university. I scanned a room for each with Polycam.</p>
+<figure>
+  <div class="row3">
+    <img src="vm/scan-home.jpg" alt="3D scan of a bedroom" loading="lazy">
+    <img src="vm/scan-work.jpg" alt="3D scan of a workplace" loading="lazy">
+    <img src="vm/scan-uni.jpg" alt="3D scan of a university space" loading="lazy">
+  </div>
+  <figcaption>Home, work and university, scanned with Polycam.</figcaption>
+</figure>
+
+<h2>A happy accident</h2>
+<p>Scanning my own face went wrong: the result came out fragmented and broken, but it looked cool. It connected two references. M.C. Escher’s <a href="https://moa.byu.edu/m-c-eschers-relativity/">Relativity</a> shows a community of figures, each obeying the gravity of their own room, which is how fragmented experience feels. And Carl Jung’s dream of a house, where each floor was a different level of his psyche, suggested placing the scans on different floors.</p>
+<figure>
+  <div class="row2">
+    <img class="contain" src="vm/face-scan.jpg" alt="A fragmented 3D scan of my face" loading="lazy">
+    <img src="vm/blender.jpg" alt="The scans being assembled in Blender" loading="lazy">
+  </div>
+  <figcaption>The broken face scan, and the rooms being stitched together with Escher-style stairs in Blender.</figcaption>
+</figure>
+
+<h2>The result</h2>
+<p>The final piece is an interactive 3D model: a metaphor for how the physical and the psyche operate together. Visual methods bridge the subjective and the objective, and in this case the bridge runs through recollection and memory: from self to synthesis.</p>
+<figure>
+  <img src="vm/final-render.jpg" alt="The finished 3D collage, rendered on black" loading="lazy">
+  <figcaption>Still render of the final model.</figcaption>
+</figure>
+
+<h2>Reading from the module</h2>
+<ul class="reads">
+  <li><b>Antoni Muntadas, <i>For a Project Methodology</i></b><span>The framework I used: project, method, questions, typology, research, form.</span></li>
+  <li><b>Bill Gaver, Tony Dunne and Elena Pacenti, “Cultural Probes” (1999)</b><span>Design research through playful packs of postcards, maps and cameras, aimed at inspiration rather than information.</span></li>
+  <li><b>Jon Prosser, “Visual mediation of critical illness” (2007)</b><span>An autobiographical account of how images helped the author make sense of illness and recovery.</span></li>
+  <li><b>Rebecca Solnit, <i>A Field Guide to Getting Lost</i></b><span>Essays on uncertainty, the unknown and why getting lost can be a way of finding things.</span></li>
+  <li><b>Dick Hebdige, <i>Subculture: The Meaning of Style</i></b><span>How subcultures make meaning out of style, objects and bricolage.</span></li>
+  <li><b>Jesse Bering and Dominic Johnson, on recursiveness and supernatural agency (2005)</b><span>An evolutionary account of why people imagine gods who can read their thoughts.</span></li>
+</ul>
+
+<figure>
+  <img src="vm/probes-meme.jpg" alt="A two-panel meme: one figure shouting that cultural probes must be rationalised to gather comprehensive information, the other calmly saying cultural probes use empathy and engagement to inspire technology that enriches people’s lives" loading="lazy">
+  <figcaption>My reading response to “Cultural Probes”, in meme form.</figcaption>
+</figure>
+
+<p><a class="btn" href="./#projects">Back to projects</a></p>
+</main>
+</body>
+</html>

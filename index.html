@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethan T.</title>
-<meta name="description" content="Ethan T. — analyst in London. Work, projects and the things I carry.">
+<meta name="description" content="Ethan T. — analyst in London. Work, projects, writing and the things I carry.">
 <script>
 /* Apply a saved theme before the page paints, so there's no flash. */
 try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <style>
 /* VOICE  quiet, personal, a little nerdy
-   IDEA   a printed contents page plus an inventory sheet: what I've done, what I own
+   IDEA   a printed contents page plus an inventory sheet: what I've done, what I own, what I want
    PICTURE the inventory grid, each object sketched on its own grey tile
-   COLOUR white or near-black ground, ink, one grey; objects carry their own tone
-   TYPE   Helvetica throughout, three weights of grey instead of many sizes
+   COLOUR white or near-black ground, ink, one grey; the lit bulb is the only warm colour
+   TYPE   Helvetica throughout, greys instead of many sizes
    LAYOUT one 620px reading column; inventory widens to 1100px; stacks under 600px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e6e6e6,#222222);--tile:light-dark(#f3f3f3,#232323)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8c8c8c,#7d7d7d);--line:light-dark(#e3e3e3,#262626);--tile:light-dark(#f3f3f3,#232323);--bulb:light-dark(#f5cf4a,transparent)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,52 +24,79 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:620px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
-.wide{max-width:1100px}
+.ind{padding-left:clamp(0px,6vw,40px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <script>
 /* ============================================================
    EDIT YOUR SITE HERE
-   - Every section is a list. To add a row, copy a line and change it.
-   - url is optional: leave it out and the row isn't a link.
-   - Inventory: add img: 'images/thing.jpg' to replace the sketch with a photo
-     (a square image on a light grey or transparent background looks best).
-   - sketch options: 'pack', 'laptop', 'screen' (or leave out for none).
+   Rows:   { name, note, year, url, more, private }
+           - url      optional: makes the row a link
+           - more     optional: list of paragraphs, shown in a drop-down
+           - private  true: shows "Private, available on request" with your email
+   Sections can have rows, or groups (each with a title and rows).
+   Inventory: sketch is 'ultralight', 'pack', 'laptop' or 'screen'.
+           Add img: 'images/thing.jpg' to use a photo instead (square, light grey background).
+   Anything in this file is public once it's on GitHub, even if the page doesn't show it.
    ============================================================ */
 const SITE = {
   name: 'Ethan T.',
   place: 'London',
   intro: [
-    'I work in tech M&A advisory in London, mostly on what happens to a company’s systems when it’s bought, sold or split.',
-    'I studied Interdisciplinary Problems and Methods at the London Interdisciplinary School. Outside work I build small tools, draw, fix and modify gear, and try to own less.',
+    'I’m an analyst in tech M&A advisory in London, working on what happens to a company’s systems when it’s bought, sold or split.',
+    'I was in the founding cohort at the London Interdisciplinary School and worked part-time all the way through. Outside work I design logos, edit video, make music, build small tools, and modify gear while trying to own less.',
   ],
   email: 'etpalan@gmail.com',
   links: [
-    // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/your-handle' },
-    // { label: 'GitHub',   url: 'https://github.com/your-handle' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/labws82/' },
+    // { label: 'GitHub', url: 'https://github.com/e-jt' },
   ],
   sections: [
     { title: 'Work', rows: [
       { name: 'KPMG', note: 'Analyst, Tech in M&A', year: '2024' },
       { name: 'Fidelity International', note: 'Data analyst intern', year: '2023' },
       { name: 'ScreenPilot', note: 'Strategy intern', year: '2022' },
+      { name: 'Part-time work', note: 'Alongside study, all three years of university', year: '2021' },
     ]},
-    { title: 'Projects', rows: [
-      { name: 'Colonist.io assistant', note: 'Firefox extension for online Catan: live tracking, placement scoring, a decision engine', year: '2026' },
-      { name: 'Nile hybrid', note: 'Rebuilding a leather Côte&Ciel Nile with the hood and pockets of a nylon one', year: '2026' },
-      { name: 'Dissertation', note: 'Mixed-methods study, Python and thematic analysis. First Class', year: '2024' },
+    { title: 'Projects', groups: [
+      { title: 'Physical', rows: [
+        { name: 'Nile hybrid', note: 'Rebuilding a leather Côte&Ciel Nile with the hood and pockets of a nylon one', year: '2026' },
+      ]},
+      { title: 'Digital', rows: [
+        { name: 'Colonist.io assistant', note: 'Firefox extension for online Catan: live tracking, placement scoring, a decision engine', year: '2026' },
+        { name: 'Logo design', note: 'Identity and logo work, ongoing', year: 'Now' },
+        { name: 'Blender project', note: '3D modelling and rendering', year: '' },
+      ]},
+    ]},
+    { title: 'Writing', rows: [
+      { name: 'Superconcepts analysis', note: 'Second-year essay, Mental Models and Superconcepts', year: '2023' },
+      { name: 'Dissertation', note: 'Mixed-methods study, Python and thematic analysis. First Class', year: '2024', private: true },
+      // { name: 'Podcast episode', note: 'Conversation recorded for my dissertation research', year: '2024', private: true },
     ]},
     { title: 'Education', rows: [
       { name: 'ICAEW', note: 'CFAB', year: '2026' },
-      { name: 'London Interdisciplinary School', note: 'BASc Interdisciplinary Problems and Methods', year: '2024' },
+      { name: 'London Interdisciplinary School', note: 'BASc Interdisciplinary Problems and Methods, founding cohort', year: '2024', more: [
+        'LIS opened in 2021 as the UK’s first purpose-built interdisciplinary university, and I was in its very first cohort.',
+        'The BASc is in the same family as UCL’s Arts and Sciences degree, but more radical: there are no majors. Each year is built around real problems, such as inequality and sustainability, with quantitative and qualitative methods taught alongside them.',
+        '2:1 overall with a First-Class final year and dissertation. LIS became part of emlyon business school in 2026.',
+      ]},
+      { name: 'Re:coded', note: 'UX design bootcamp', year: '' },
+      { name: 'Google, via Coursera', note: 'UX Design and Project Management certificates', year: '2023' },
     ]},
   ],
+  interests: ['Logo and identity design', 'Drawing', 'Video editing', 'Music', 'AI and small tools', 'Making and tinkering', 'Engineering', 'Ultralight and one-bag', 'Languages', 'Logic and philosophy', 'Fitness', 'Games', 'Entrepreneurship'],
   inventory: [
-    { name: 'Côte&Ciel, Nile Alias', sketch: 'pack', tone: 'leather' },
-    { name: 'Côte&Ciel, Nile Obsidian', sketch: 'pack', tone: 'black' },
-    { name: 'Mac', sketch: 'laptop', tone: 'silver' },
-    { name: 'Windows laptop, for games', sketch: 'screen', tone: 'black' },
+    { title: 'Carry', items: [
+      { name: 'ULA, Dragonfly', note: 'Main pack', sketch: 'ultralight', tone: 'grey' },
+      { name: 'Côte&Ciel, Nile Alias', sketch: 'pack', tone: 'leather' },
+      { name: 'Côte&Ciel, Nile Obsidian', sketch: 'pack', tone: 'black' },
+      { name: 'Mac', sketch: 'laptop', tone: 'silver' },
+      { name: 'Windows laptop', note: 'For games', sketch: 'screen', tone: 'black' },
+    ]},
+    { title: 'Wishlist', want: true, items: [
+      { name: 'Framework, Laptop 16', note: 'Maxed out, bought outright', sketch: 'laptop', tone: 'black' },
+    ]},
   ],
   updated: 'December 2026',
 };
@@ -78,90 +105,127 @@ const SITE = {
 <body>
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:clamp(40px,9vw,110px);padding-bottom:28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:clamp(40px,9vw,110px);padding-bottom:24px}
 .name{font-size:17px;font-weight:500;margin:0}
-.meta{display:flex;gap:18px;align-items:baseline;color:var(--mute);font-size:15px;white-space:nowrap}
-.toggle{font:inherit;color:var(--mute);background:none;border:0;padding:10px 0;margin:-10px 0;cursor:pointer;min-height:44px}
-.toggle:hover,.toggle:focus-visible{color:var(--ink)}
-.toggle:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
-.intro{padding-left:clamp(0px,6vw,40px)}
+.meta{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:15px;white-space:nowrap}
+.bulb{display:grid;place-items:center;width:44px;height:44px;margin:-10px -12px -10px 0;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer}
+.bulb svg{width:20px;height:20px;overflow:visible}
+.bulb .glass{fill:var(--bulb);transition:fill .25s}
+.bulb:hover .glass{fill:light-dark(#ffe28a,#3a3420)}
+.bulb:focus-visible{outline:1px solid var(--ink);outline-offset:-4px}
 .intro p{margin:0 0 14px}
-.intro a,.links a{color:var(--mute);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px}
-.intro a:hover,.links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.links a,.priv a{color:var(--mute);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px}
+.links a:hover,.priv a:hover{color:var(--ink);text-decoration-color:var(--ink)}
 </style>
 <header class="wrap top">
   <h1 class="name" id="name">Ethan T.</h1>
-  <div class="meta"><span id="clock">London</span><button class="toggle" id="theme" type="button" aria-label="Switch colour theme">Dark</button></div>
+  <div class="meta">
+    <span id="clock">London</span>
+    <button class="bulb" id="theme" type="button" aria-label="Turn the lights off" title="Turn the lights off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="glass" d="M12 2.8a6.4 6.4 0 0 0-3.9 11.5c.7.6 1.1 1.4 1.1 2.3v.4h5.6v-.4c0-.9.4-1.7 1.1-2.3A6.4 6.4 0 0 0 12 2.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 19.4h4.8M10.4 21.6h3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </header>
-<section class="wrap intro" id="intro"></section>
+<section class="wrap ind intro" id="intro"></section>
 
 <style>
 .sec{padding-top:44px}
-.sec h2{font-size:17px;font-weight:400;margin:0 0 14px}
-.rows{list-style:none;margin:0;padding:0 0 0 clamp(0px,6vw,40px)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:9px 0;text-decoration:none}
+.sec>h2,.inv h2{font-size:17px;font-weight:400;margin:0 0 12px}
+.sec h3,.inv h3{font-size:15px;font-weight:400;color:var(--mute);margin:14px 0 2px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 24px;padding:9px 0;text-decoration:none}
 a.row:hover .n,a.row:focus-visible .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.n{font-weight:400}
-.note{color:var(--mute);font-size:15px;grid-column:1;grid-row:2}
+.note{color:var(--mute);font-size:15px;grid-column:1}
 .y{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;grid-column:2;grid-row:1}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details .n::after{content:"+";display:inline-block;margin-left:8px;color:var(--mute);transition:transform .2s}
+details[open] .n::after{transform:rotate(45deg)}
+summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.body{color:var(--mute);font-size:15px;padding:2px 0 10px;border-left:1px solid var(--line);padding-left:14px;margin:2px 0 6px}
+.body p{margin:0 0 8px}
+.priv{font-size:15px;color:var(--mute);grid-column:1}
+.tags{list-style:none;margin:0;padding:0 0 0 clamp(0px,6vw,40px);display:flex;flex-wrap:wrap;gap:8px}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
 </style>
 <main id="sections" class="wrap"></main>
 
 <style>
 .inv{padding-top:64px}
-.inv .head{max-width:620px;margin:0 auto 18px;padding:0 max(20px,env(safe-area-inset-left,0px))}
-.inv h2{font-size:17px;font-weight:400;margin:0}
-.inv .head p{color:var(--mute);font-size:15px;margin:4px 0 0 clamp(0px,6vw,40px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:6px;max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.inv .head{max-width:620px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.inv .head p{color:var(--mute);font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:6px;max-width:1100px;margin:0 auto 26px;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .tile{margin:0}
 .pic{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;overflow:hidden}
 .pic svg,.pic img{width:78%;height:78%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .tile:hover .pic svg,.tile:hover .pic img{transform:translateY(-4px)}
-.tile figcaption{font-size:14px;padding:9px 0 18px}
+.want .pic{background:transparent;outline:1px dashed var(--mute);outline-offset:-1px}
+.want .pic svg,.want .pic img{opacity:.55}
+.tile figcaption{font-size:14px;padding:9px 0 14px}
+.tile figcaption span{display:block;color:var(--mute)}
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="inv" aria-labelledby="inv-h">
-  <div class="head"><h2 id="inv-h">Inventory</h2><p>Things I carry and use. Sketches until I take photos.</p></div>
-  <div class="grid" id="grid"></div>
+  <div class="head"><h2 id="inv-h">Inventory</h2><p class="ind">Things I carry and use, and a few I’m saving for. Sketches until I take photos.</p></div>
+  <div id="inventory"></div>
 </section>
 
 <style>
-.foot{padding-top:72px;padding-bottom:max(56px,env(safe-area-inset-bottom,0px))}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;padding-left:clamp(0px,6vw,40px)}
-.small{color:var(--mute);font-size:15px;margin:28px 0 0;padding-left:clamp(0px,6vw,40px)}
+.foot{padding-top:56px;padding-bottom:max(56px,env(safe-area-inset-bottom,0px))}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.small{color:var(--mute);font-size:15px;margin:28px 0 0}
 </style>
 <footer class="wrap foot">
   <h2 style="font-size:17px;font-weight:400;margin:0 0 14px">Contact</h2>
-  <div class="links" id="links"></div>
-  <p class="small" id="updated"></p>
+  <div class="links ind" id="links"></div>
+  <p class="small ind" id="updated"></p>
 </footer>
 
 <script>
 {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $ = id => document.getElementById(id);
+  const mail = `mailto:${esc(SITE.email)}`;
 
-  /* ---------- text sections ---------- */
+  /* ---------- intro ---------- */
   document.title = SITE.name;
   $('name').textContent = SITE.name;
   $('intro').innerHTML = SITE.intro.map(p => `<p>${esc(p)}</p>`).join('');
 
+  /* ---------- rows and sections ---------- */
   const row = r => {
-    const inner = `<span class="n">${esc(r.name)}</span>${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}<span class="y">${esc(r.year)}</span>`;
-    return r.url
-      ? `<li><a class="row" href="${esc(r.url)}">${inner}</a></li>`
-      : `<li><div class="row">${inner}</div></li>`;
+    const extra = r.private ? `<span class="priv">Private, available on request: <a href="${mail}">${esc(SITE.email)}</a></span>` : '';
+    const inner = `<span class="n">${esc(r.name)}</span>${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}${extra}<span class="y">${esc(r.year)}</span>`;
+    if (r.more) return `<li><details><summary class="row">${inner}</summary><div class="body">${r.more.map(p => `<p>${esc(p)}</p>`).join('')}</div></details></li>`;
+    if (r.url) return `<li><a class="row" href="${esc(r.url)}">${inner}</a></li>`;
+    return `<li><div class="row">${inner}</div></li>`;
   };
-  $('sections').innerHTML = SITE.sections.map(s => `
-    <section class="sec"><h2>${esc(s.title)}</h2><ul class="rows">${s.rows.map(row).join('')}</ul></section>`).join('');
+  const list = rows => `<ul class="rows">${rows.map(row).join('')}</ul>`;
+  const section = s => `<section class="sec"><h2>${esc(s.title)}</h2><div class="ind">${
+    s.groups ? s.groups.map(g => `<h3>${esc(g.title)}</h3>${list(g.rows)}`).join('') : list(s.rows)
+  }</div></section>`;
+  $('sections').innerHTML = SITE.sections.map(section).join('') +
+    `<section class="sec"><h2>Interests</h2><ul class="tags ind">${SITE.interests.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
 
   /* ---------- inventory sketches ---------- */
   const TONES = {
     black:   ['#1c1c1c', '#0a0a0a', '#3c3c3c'],
+    grey:    ['#5d6066', '#43464b', '#83878d'],
     leather: ['#7a5236', '#5a3a25', '#9a6c4a'],
     silver:  ['#c9cbce', '#a9abaf', '#e2e3e5'],
   };
   const SKETCH = {
+    ultralight: ([a, b, c]) => `
+      <ellipse cx="100" cy="180" rx="40" ry="5" fill="currentColor" opacity=".12"/>
+      <path d="M66 46 h68 l6 124 a8 8 0 0 1 -8 8 h-64 a8 8 0 0 1 -8 -8 z" fill="${a}"/>
+      <path d="M118 46 h16 l6 124 a8 8 0 0 1 -8 8 h-10 z" fill="${b}"/>
+      <rect x="62" y="22" width="76" height="28" rx="5" fill="${b}"/>
+      <path d="M66 31 h68 M66 40 h68" stroke="${c}" stroke-width="1.5"/>
+      <path d="M58 30 h8 M134 30 h8" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M74 92 h52 l4 70 h-60 z" fill="${b}" opacity=".55"/>
+      <path d="M74 92 l56 70 M86 92 l44 55 M98 92 l32 40 M110 92 l20 25 M74 107 l44 55 M74 122 l32 40 M74 137 l20 25 M126 92 l-56 70 M114 92 l-44 55 M102 92 l-32 40 M90 92 l-20 25 M128 112 l-40 50 M129 128 l-28 34" stroke="${c}" stroke-width=".8" opacity=".7"/>
+      <path d="M72 92 h56" stroke="${c}" stroke-width="2.5"/>
+      <path d="M80 70 l40 14 M120 70 l-40 14" stroke="${c}" stroke-width="1.2"/>`,
     pack: ([a, b, c]) => `
       <ellipse cx="100" cy="176" rx="44" ry="5" fill="currentColor" opacity=".12"/>
       <path d="M88 38 q12 -20 24 0" fill="none" stroke="${b}" stroke-width="5" stroke-linecap="round"/>
@@ -192,13 +256,14 @@ a.row:hover .n,a.row:focus-visible .n{text-decoration:underline;text-underline-o
     const draw = SKETCH[it.sketch];
     return draw ? `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(it.name)}">${draw(TONES[it.tone] || TONES.black)}</svg>` : '';
   };
-  $('grid').innerHTML = SITE.inventory.map(it => `
-    <figure class="tile"><div class="pic">${pic(it)}</div><figcaption>${esc(it.name)}</figcaption></figure>`).join('');
+  const tile = it => `<figure class="tile"><div class="pic">${pic(it)}</div><figcaption>${esc(it.name)}${it.note ? `<span>${esc(it.note)}</span>` : ''}</figcaption></figure>`;
+  $('inventory').innerHTML = SITE.inventory.map(g => `
+    <div class="head"><h3 class="ind">${esc(g.title)}</h3></div>
+    <div class="grid${g.want ? ' want' : ''}">${g.items.map(tile).join('')}</div>`).join('');
 
   /* ---------- contact + footer ---------- */
-  const links = [`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`]
-    .concat(SITE.links.filter(l => l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`));
-  $('links').innerHTML = links.join('');
+  $('links').innerHTML = [`<a href="${mail}">${esc(SITE.email)}</a>`]
+    .concat(SITE.links.filter(l => l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`)).join('');
   $('updated').textContent = `Updated ${SITE.updated}`;
 
   /* ---------- London clock ---------- */
@@ -207,11 +272,15 @@ a.row:hover .n,a.row:focus-visible .n{text-decoration:underline;text-underline-o
   tick();
   setInterval(tick, 20000);
 
-  /* ---------- light / dark ---------- */
+  /* ---------- lightbulb: light / dark ---------- */
   const root = document.documentElement;
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const current = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
-  const label = () => { $('theme').textContent = current() === 'dark' ? 'Light' : 'Dark'; };
+  const label = () => {
+    const t = current() === 'dark' ? 'Turn the lights on' : 'Turn the lights off';
+    $('theme').setAttribute('aria-label', t);
+    $('theme').title = t;
+  };
   $('theme').addEventListener('click', () => {
     const next = current() === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
